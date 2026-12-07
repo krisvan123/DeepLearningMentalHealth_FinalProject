@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { BarChart3, Database } from "lucide-react";
-import { Plus, X, Cpu, Info, Shield, Code } from "lucide-react";
+import { Plus, X, Cpu, Info, Code } from "lucide-react";
 import { Button } from "../UI/Button";
 import { ModelStatus } from "./ModelStatus";
 import { SafetyNotice } from "./SafetyNotice";

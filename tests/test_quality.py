@@ -48,12 +48,47 @@ class InferenceTests(unittest.TestCase):
 
 
 class ConversationTests(unittest.TestCase):
+    def test_simple_indonesian_theme_rules(self):
+        self.assertEqual(infer_simple_indonesian_theme("halo"), "Greeting")
+        self.assertEqual(infer_simple_indonesian_theme("aku cemas soal ujian"), "Anxiety")
+        self.assertIsNone(infer_simple_indonesian_theme("cuaca hari ini cerah"))
     def test_indonesian_response_retains_topic(self):
         result = ResponseManager().get_response("Anxiety",user_message="Aku takut ujian besok")
         self.assertIn("kuliah atau sekolah",result["text"])
     def test_safety_route_is_independent(self):
         self.assertTrue(needs_crisis_support("I want to end my life"))
         self.assertFalse(needs_crisis_support("I want to end this project"))
+    def test_shared_safety_cases_match_browser_fixture(self):
+        import json
+        from pathlib import Path
+        cases = json.loads((Path(__file__).parent / "fixtures" / "safety_cases.json").read_text(encoding="utf-8"))
+        self.assertEqual([m for m in cases["crisis"] if not needs_crisis_support(m)], [])
+        self.assertEqual([m for m in cases["not_crisis"] if needs_crisis_support(m)], [])
+    def test_indonesian_crisis_bypasses_theme_rules(self):
+        from backend import server
+        result = server.chat_endpoint(server.ChatRequest(message="aku pengen mati, takut banget"))
+        self.assertEqual(result.response_source, "safety")
+        self.assertIn("119 ekstensi 8", result.response)
+    def test_confident_suicidal_score_offers_support(self):
+        from backend import server
+        class Stub:
+            is_ready = True
+            def __init__(self, score):
+                self.score = score
+            def predict(self, text):
+                return {"predicted_class": "Suicidal", "confidence": self.score, "below_threshold": self.score < 0.55,
+                        "latency_ms": 1., "probabilities": {"Suicidal": self.score}}
+        original = server._predictor
+        try:
+            server._predictor = Stub(0.9)
+            confident = server.chat_endpoint(server.ChatRequest(message="nothing matters and I am done"))
+            self.assertTrue(confident.is_high_risk)
+            self.assertEqual(confident.response_source, "safety")
+            server._predictor = Stub(0.4)
+            unsure = server.chat_endpoint(server.ChatRequest(message="nothing matters and I am done"))
+            self.assertFalse(unsure.is_high_risk)
+            self.assertIn("119 ext. 8", unsure.response)
+        finally: server._predictor = original
     def test_current_message_never_evicted_by_history(self):
         from backend import server
         stub = self.predictor_stub()

@@ -2,7 +2,7 @@
 import unittest
 from pathlib import Path
 import torch
-from config.config import MODEL_PATH, CLASS_LABELS, RESPONSE_MAP, RESPONSE_DIR
+from config.config import CLASS_LABELS, RESPONSE_MAP, RESPONSE_DIR
 from model.model_config import ModelConfig
 from model.model_loader import load_model, load_tokenizer
 from model.predictor import Predictor

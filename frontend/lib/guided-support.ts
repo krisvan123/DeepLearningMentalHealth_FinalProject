@@ -76,13 +76,13 @@ const TOPICS: TopicSpec[] = [
     id: {
       intro: "Ketegangan dengan keluarga bisa terasa melelahkan, apalagi kalau sulit didengar.",
       first: "Kalau situasinya aman, pilih waktu yang lebih tenang dan jelaskan satu hal yang kamu rasakan memakai kalimat 'aku merasa... ketika...'. Tidak harus menyelesaikan semuanya sekaligus.",
-      alternative: "Kalau percakapan langsung belum membantu, kamu bisa menulis apa yang ingin disampaikan lebih dulu atau mengajak orang dewasa tepercaya menjadi pendamping.",
+      alternative: "Kalau percakapan langsung belum membantu, kamu bisa menulis apa yang ingin disampaikan lebih dulu atau mengajak orang yang kamu percaya menjadi pendamping.",
       question: "Kamu lebih ingin didengarkan dulu atau mencari cara menyampaikan kebutuhanmu?",
     },
     en: {
       intro: "Tension at home can be exhausting, especially when you don't feel heard.",
       first: "If it's safe, choose a calmer moment and explain one feeling using 'I feel... when...'. You don't need to resolve everything at once.",
-      alternative: "If talking directly hasn't helped, write down what you want to say or ask a trusted adult to help with the conversation.",
+      alternative: "If talking directly hasn't helped, write down what you want to say or ask someone you trust to help with the conversation.",
       question: "Would it help more to be heard first, or to work out what to say?",
     },
   },
@@ -92,13 +92,13 @@ const TOPICS: TopicSpec[] = [
     id: {
       intro: "Masalah dengan orang dekat bisa bikin pikiran terus berputar.",
       first: "Coba bedakan dulu apa yang benar-benar terjadi dan apa yang masih kamu khawatirkan. Kalau aman dan kamu siap, tanyakan satu hal secara langsung tanpa menyalahkan.",
-      alternative: "Kalau komunikasi belum berjalan baik, ambil jeda dan cari dukungan dari teman atau orang dewasa lain yang bisa dipercaya.",
+      alternative: "Kalau komunikasi belum berjalan baik, ambil jeda dan cari dukungan dari teman atau orang lain yang bisa dipercaya.",
       question: "Apa yang paling ingin kamu pahami atau sampaikan ke orang itu?",
     },
     en: {
       intro: "Difficulties with someone close can leave you replaying the situation.",
       first: "Try separating what actually happened from what you're worried it might mean. If you feel safe, you can ask one direct question without blame.",
-      alternative: "If talking hasn't gone well, take some space and reach out to a different trusted friend or adult for perspective.",
+      alternative: "If talking hasn't gone well, take some space and reach out to a different friend or someone you trust for perspective.",
       question: "What would you most like to understand or communicate?",
     },
   },
@@ -326,7 +326,6 @@ export function createGuidedSupport(
   const priorUserMessages = history
     .filter((item) => item.role === "user" && typeof item.content === "string")
     .slice(-4).reverse().map((item) => item.content.slice(0, 600));
-  const previous = priorUserMessages[0] || "";
   const explicitTopicChange = /\b(ganti topik|lain cerita|beda masalah|different issue|change the topic|another problem|new topic)\b/i.test(current);
   const mayContinue = !explicitTopicChange && current.split(/\s+/).length <= 14 && followUp.test(current);
   if (!topic && mayContinue) {

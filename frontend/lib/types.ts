@@ -26,11 +26,6 @@ export interface ChatTurn {
   role: "user" | "assistant";
   content: string;
 }
-export interface ChatRequest {
-  message: string;
-  last_response?: string;
-  history?: ChatTurn[];
-}
 
 export interface ChatResponse {
   response: string;
@@ -56,10 +51,4 @@ export interface ModelStatus {
   num_classes: number;
   classes: string[];
   confidence_threshold: number;
-}
-
-export interface AppConfig {
-  appName: string;
-  appSubtitle: string;
-  quickPrompts: string[];
 }

@@ -81,11 +81,11 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
 
           <div className="bg-mono-100 rounded-lg p-3 text-xs text-mono-800 space-y-1 border border-mono-200">
             <div className="font-semibold text-black uppercase tracking-wide">
-              Immediate Confidential Resources
+              Support you can contact now
             </div>
-            <div>• US &amp; Canada: Call or text <b className="text-black">988</b> (24/7 Lifeline)</div>
-            <div>• Indonesia: Hubungi <b className="text-black">119 ext. 8</b> (Healing119.id)</div>
-            <div>• Global: Visit <b className="text-black">findahelpline.com</b></div>
+            <div>• Indonesia: Hubungi <a href="tel:119" className="font-bold text-black underline underline-offset-2">119</a>, lalu pilih ekstensi <b className="text-black">8</b> (<a href="https://www.healing119.id/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Healing119.id</a>)</div>
+            <div>• US &amp; Canada: Call or text <a href="tel:988" className="font-bold text-black underline underline-offset-2">988</a> (24/7 Lifeline)</div>
+            <div>• Elsewhere: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="font-bold text-black underline underline-offset-2">findahelpline.com</a></div>
           </div>
 
           {developerMode && <DeveloperCard message={message} />}
