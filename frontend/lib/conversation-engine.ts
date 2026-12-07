@@ -116,8 +116,8 @@ export function routeConversation(
     return {
       method: "support", topic: "Professional treatment information",
       response: id
-        ? "Kesulitan kesehatan mental punya berbagai bentuk penanganan, bergantung pada kebutuhan masing-masing. Bantuan profesional dapat melibatkan konseling atau terapi psikologis, dan untuk sebagian kondisi dokter dapat mempertimbangkan perawatan medis. MindCare tidak dapat memilih pengobatan atau menentukan diagnosis. Jika kamu atau seseorang sedang kesulitan, langkah awalnya bisa berbicara dengan psikolog, dokter, atau orang dewasa tepercaya. Kamu ingin memahami pilihan bantuan, atau butuh cara mencari layanan?"
-        : "Mental-health difficulties can be helped in different ways depending on individual needs. Professional care may include counselling or psychological therapy, and sometimes medical care assessed by a clinician. MindCare cannot select treatment or diagnose you. A useful starting point is speaking with a qualified professional or trusted adult. Would you like to understand the options or find a way to seek support?",
+        ? "Kesulitan kesehatan mental punya berbagai bentuk penanganan, bergantung pada kebutuhan masing-masing. Bantuan profesional dapat melibatkan konseling atau terapi psikologis, dan untuk sebagian kondisi dokter dapat mempertimbangkan perawatan medis. MindCare tidak dapat memilih pengobatan atau menentukan diagnosis. Jika kamu atau seseorang sedang kesulitan, langkah awalnya bisa berbicara dengan psikolog, dokter, atau orang yang kamu percaya. Kamu ingin memahami pilihan bantuan, atau butuh cara mencari layanan?"
+        : "Mental-health difficulties can be helped in different ways depending on individual needs. Professional care may include counselling or psychological therapy, and sometimes medical care assessed by a clinician. MindCare cannot select treatment or diagnose you. A useful starting point is speaking with a qualified professional or someone you trust. Would you like to understand the options or find a way to seek support?",
     };
   }
 

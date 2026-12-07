@@ -13,15 +13,3 @@ export const QUICK_PROMPTS = [
   "I can't sleep well lately",
   "I just want someone to listen",
 ];
-
-export const DEFAULT_CLASSES = [
-  "Addiction",
-  "Anxiety",
-  "Depression",
-  "Eating Disorder",
-  "Suicide",
-  "Neutral",
-  "OOD",
-  "Greeting",
-];
-

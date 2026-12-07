@@ -11,8 +11,8 @@ export const SupportResources: React.FC = () => (
     <div className="mt-3 space-y-3 text-[11px] leading-relaxed text-mono-700">
       <p>
         If difficult feelings persist, affect school or daily life, or you want
-        help finding support, consider a trusted adult, counselor, psychologist,
-        or healthcare professional.
+        help finding support, consider someone you trust, a counselor, a psychologist,
+        or a healthcare professional.
       </p>
       <a href="https://www.who.int/publications/i/item/9789240003927"
         target="_blank" rel="noopener noreferrer"

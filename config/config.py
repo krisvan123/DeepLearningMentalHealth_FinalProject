@@ -8,11 +8,8 @@ MODEL_PATH = Path(os.getenv("MINDCARE_MODEL_PATH", str(MODELS_DIR / "transformer
 TOKENIZER_PATH = MODEL_PATH
 MODEL_METADATA_PATH = MODEL_PATH / "training_report.json"
 RESPONSE_DIR = BASE_DIR / "respon"
-ASSETS_DIR = BASE_DIR / "assets"
-STYLESHEET_PATH = ASSETS_DIR / "styles.css"
 APP_NAME = "MINDCARE"
 APP_SUBTITLE = "Mental Health Reflection — Transformer Research Prototype"
-APP_DESCRIPTION = "Research text classification with a fine-tuned BERT Transformer and controlled conversation responses."
 SYSTEM_VERSION = "2.0.0"
 CLASS_LABELS = ["Anxiety", "Depression", "Normal", "Suicidal"]
 MAX_SEQUENCE_LENGTH = 128
@@ -25,4 +22,3 @@ RESPONSE_MAP = {
     "Eating Disorder": "eating_disorder.txt", "Addiction": "addiction.txt",
 }
 HIGH_RISK_CLASSES = ["Suicide", "Suicidal"]
-QUICK_PROMPTS = ["I'm feeling anxious", "I feel overwhelmed", "I want to talk about something", "I'm having a difficult day"]
