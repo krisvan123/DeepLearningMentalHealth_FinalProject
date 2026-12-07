@@ -48,6 +48,10 @@ class InferenceTests(unittest.TestCase):
 
 
 class ConversationTests(unittest.TestCase):
+    def test_simple_indonesian_theme_rules(self):
+        self.assertEqual(infer_simple_indonesian_theme("halo"), "Greeting")
+        self.assertEqual(infer_simple_indonesian_theme("aku cemas soal ujian"), "Anxiety")
+        self.assertIsNone(infer_simple_indonesian_theme("cuaca hari ini cerah"))
     def test_indonesian_response_retains_topic(self):
         result = ResponseManager().get_response("Anxiety",user_message="Aku takut ujian besok")
         self.assertIn("kuliah atau sekolah",result["text"])

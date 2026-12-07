@@ -326,7 +326,6 @@ export function createGuidedSupport(
   const priorUserMessages = history
     .filter((item) => item.role === "user" && typeof item.content === "string")
     .slice(-4).reverse().map((item) => item.content.slice(0, 600));
-  const previous = priorUserMessages[0] || "";
   const explicitTopicChange = /\b(ganti topik|lain cerita|beda masalah|different issue|change the topic|another problem|new topic)\b/i.test(current);
   const mayContinue = !explicitTopicChange && current.split(/\s+/).length <= 14 && followUp.test(current);
   if (!topic && mayContinue) {

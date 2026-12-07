@@ -1,11 +1,9 @@
 """Helper utilities for MindCare chatbot."""
 
-import os
 from pathlib import Path
 from typing import Dict, Tuple
 
 from config.config import (
-    CLASS_LABELS,
     MODEL_PATH,
     RESPONSE_DIR,
     RESPONSE_MAP,

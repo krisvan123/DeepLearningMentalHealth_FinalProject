@@ -40,7 +40,6 @@ async function loadRuntime(): Promise<Runtime> {
 }
 
 const languageMarkers = /\b(aku|saya|gue|gw|kamu|lagi|banget|nggak|enggak|gak|kuliah|tugas|takut|sedih|capek|halo|hai|cemas|pikiran|kenapa)\b/i;
-const anxiousMarkers = /\b(cemas|khawatir|gelisah|panik|takut|deg.degan)\b/i;
 const topics: { test: RegExp; english: string; indonesia: string }[] = [
   { test: /\b(exam|class|school|college|university|study|homework|ujian|kuliah|sekolah|kampus|tugas|belajar)\b/i, english: "studies", indonesia: "kuliah atau sekolah" },
   { test: /\b(family|parent|mother|father|keluarga|orang\s*tua|ayah|ibu)\b/i, english: "family", indonesia: "keluarga" },
