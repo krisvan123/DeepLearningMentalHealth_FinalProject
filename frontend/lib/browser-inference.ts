@@ -1,7 +1,8 @@
 /** On-device Transformer inference; all model and tokenizer assets are local. */
 import type { ChatResponse, ChatTurn, ModelStatus } from "./types";
-import { createGuidedSupport, generalSupportForClass } from "./guided-support";
+import { generalSupportForClass } from "./guided-support";
 import { routeConversation, unclearMessageReply } from "./conversation-engine";
+import { needsCrisisSupport } from "./safety";
 import type { PreTrainedModel, PreTrainedTokenizer } from "@huggingface/transformers";
 import spec from "./model-spec.json";
 
@@ -55,13 +56,13 @@ const localizedAnswers: Record<string, string> = {
   "Eating Disorder": "Perasaan seputar makanan dan tubuh layak ditanggapi tanpa menghakimi. Jika ini mengganggu keseharianmu, tenaga kesehatan atau konselor bisa membantu. Apa yang ingin kamu ceritakan lebih dulu?",
   "Addiction": "Terima kasih sudah jujur tentang kebiasaan yang sedang sulit kamu kendalikan. Kamu bisa mencari dukungan dari tenaga profesional atau orang yang kamu percaya. Apa yang paling sulit akhir-akhir ini?",
   "OOD": "Aku terutama dirancang untuk membantu percakapan tentang perasaan dan kesejahteraan emosional. Kalau mau, kamu bisa cerita tentang hal yang sedang kamu rasakan.",
-  "Suicide": "Aku mendengar kamu sedang menghadapi situasi yang sangat berat. Kalau saat ini kamu merasa tidak aman, segera hubungi layanan darurat setempat atau orang dewasa tepercaya yang dapat mendampingimu secara langsung. Kamu layak mendapat bantuan.",
+  "Suicide": "Aku mendengar kamu sedang menghadapi situasi yang sangat berat, dan terima kasih sudah menceritakannya. Kalau saat ini kamu merasa tidak aman, segera hubungi layanan darurat setempat atau orang yang kamu percaya agar bisa menemanimu secara langsung. Layanan di bawah ini juga bisa kamu hubungi. Kamu layak mendapat bantuan.",
 };
 
-// A narrow, independent fallback for urgent support; not clinical screening.
-function safetyCue(text: string): boolean {
-  return /\b(i\s+(?:want|plan)\s+to\s+(?:die|end\s+my\s+life|hurt\s+myself)|(?:aku|saya|gue|gw)\s+(?:mau|ingin|pengen)\s+(?:bunuh\s+diri|mengakhiri\s+hidup))\b/i.test(text);
-}
+const crisisReplyEnglish =
+  "I'm really glad you told me. If you feel unsafe right now, contact local emergency services or someone you trust who can stay with you. You deserve support, and the resources below are available.";
+const suicidalClarifyEnglish =
+  "I'd like to understand without making assumptions. What are you feeling right now? If you feel unsafe, contact local emergency services or someone you trust. In Indonesia, Healing119 is available at 119 ext. 8; elsewhere, see findahelpline.com.";
 
 function chooseResponse(
   label: string, userText: string, lastResponse: string | undefined,
@@ -119,33 +120,36 @@ export async function getBrowserModelStatus(): Promise<ModelStatus> {
 
 export async function sendBrowserMessage(message: string, lastResponse?: string, history: ChatTurn[] = []): Promise<ChatResponse> {
   if (!message.trim() || message.length > 4000) throw new Error("Enter 1–4000 characters.");
-  if (safetyCue(message)) return {
-    response: languageMarkers.test(message) ? localizedAnswers.Suicide :
-      "If you feel unsafe right now, contact local emergency services or someone you trust who can stay with you. You deserve support.",
+  // The crisis check runs first so no other rule can replace a support reply.
+  if (needsCrisisSupport(message)) return {
+    response: languageMarkers.test(message) ? localizedAnswers.Suicide : crisisReplyEnglish,
     is_high_risk: true, safety_override: true, response_source: "safety", is_ood: false,
   };
+  // routeConversation already falls back to topic-guided support.
   const turn = routeConversation(message, history, lastResponse);
   if (turn) return { response: turn.response, response_source: turn.method, support_topic: turn.topic,
-    is_high_risk: false, is_ood: false };
-  const guided = createGuidedSupport(message, history, lastResponse);
-  if (guided) return { response: guided.response, response_source: "guided", support_topic: guided.topic,
     is_high_risk: false, is_ood: false };
   // This checkpoint was trained/evaluated in English. Indonesian guidance stays unscored.
   if (languageMarkers.test(message)) return { response: unclearMessageReply(message), response_source: "clarify",
     is_high_risk: false, is_ood: false };
   const prediction = await analyzeTextWithModel(message);
+  const probabilities = Object.fromEntries(prediction.scores.map(item => [item.label, item.score]));
+  // The rule list cannot anticipate every phrasing; a confident Suicidal score
+  // also shows the support resources instead of an ordinary template.
+  if (prediction.predictedClass === "Suicidal" && !prediction.belowThreshold) return {
+    response: crisisReplyEnglish, response_source: "safety", predicted_class: prediction.predictedClass,
+    confidence: prediction.topScore, probabilities, latency_ms: prediction.latencyMs,
+    is_high_risk: true, is_ood: false,
+  };
   if (prediction.belowThreshold || prediction.predictedClass === "Suicidal") return {
-    response: prediction.predictedClass === "Suicidal"
-      ? "I'd like to understand without making assumptions. If you feel unsafe right now, contact local emergency services or someone you trust. What are you feeling?"
-      : unclearMessageReply(message), response_source: "clarify", is_high_risk: false, is_ood: false,
-    latency_ms: prediction.latencyMs,
+    response: prediction.predictedClass === "Suicidal" ? suicidalClarifyEnglish : unclearMessageReply(message),
+    response_source: "clarify", is_high_risk: false, is_ood: false, latency_ms: prediction.latencyMs,
   };
   const { config } = await loadRuntime();
   const responseLabel = prediction.predictedClass === "Normal" ? "Neutral" : prediction.predictedClass;
   return { response: chooseResponse(responseLabel, message, lastResponse, history, config),
     response_source: "model", predicted_class: prediction.predictedClass, confidence: prediction.topScore,
-    probabilities: Object.fromEntries(prediction.scores.map(item => [item.label, item.score])),
-    latency_ms: prediction.latencyMs, is_high_risk: false, is_ood: false };
+    probabilities, latency_ms: prediction.latencyMs, is_high_risk: false, is_ood: false };
 }
 
 export type ResearchPrediction = { predictedClass: string; topScore: number; belowThreshold: boolean;

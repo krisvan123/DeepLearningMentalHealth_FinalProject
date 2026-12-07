@@ -21,7 +21,7 @@ INDONESIAN_RESPONSES = {
     "Eating Disorder": "Perasaan seputar makanan dan tubuh layak ditanggapi tanpa menghakimi. Jika ini mengganggu keseharianmu, tenaga kesehatan atau konselor bisa membantu. Apa yang ingin kamu ceritakan lebih dulu?",
     "Addiction": "Terima kasih sudah jujur tentang kebiasaan yang sedang sulit kamu kendalikan. Kamu bisa mencari dukungan dari tenaga profesional atau orang yang kamu percaya. Apa yang paling sulit akhir-akhir ini?",
     "OOD": "Aku terutama dirancang untuk membantu percakapan tentang perasaan dan kesejahteraan emosional. Kalau mau, kamu bisa cerita tentang hal yang sedang kamu rasakan.",
-    "Suicide": "Aku mendengar kamu sedang menghadapi situasi yang sangat berat. Kalau saat ini kamu merasa tidak aman, segera hubungi layanan darurat setempat atau orang dewasa tepercaya yang dapat mendampingimu secara langsung. Kamu layak mendapat bantuan.",
+    "Suicide": "Aku mendengar kamu sedang menghadapi situasi yang sangat berat, dan terima kasih sudah menceritakannya. Kalau saat ini kamu merasa tidak aman, segera hubungi layanan darurat setempat atau orang yang kamu percaya agar bisa menemanimu secara langsung. Kamu juga bisa menghubungi Healing119 di 119 ekstensi 8 atau lewat https://www.healing119.id. Kamu layak mendapat bantuan.",
 }
 TOPIC_PATTERNS = (
     (re.compile(r"\b(exam|class|school|college|university|study|homework|ujian|kuliah|sekolah|kampus|tugas|belajar)\b", re.I), "studies", "kuliah atau sekolah"),

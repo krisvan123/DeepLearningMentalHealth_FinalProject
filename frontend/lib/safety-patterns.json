@@ -1,0 +1,34 @@
+{
+  "_comment": "Shared crisis-cue rules for the browser (lib/safety.ts) and the FastAPI backend (utils/safety.py). Text is lowercased, curly apostrophes become ' and whitespace is collapsed; 'benign' spans are then removed before 'patterns' are tested. Heuristic support routing only, not clinical risk assessment. Regex syntax must stay valid in both JavaScript and Python.",
+  "benign": [
+    "\\b(?:hp|handphone|ponsel|laptop|komputer|pc|baterai|batre|batrei|lampu|listrik|motor|mobil|mesin|wifi|sinyal|tanaman|server|aplikasi|game)(?:ku|nya|mu)?\\s+(?:\\w+\\s+){0,2}(?:mau|pengen|ingin|hampir|udah|sudah)\\s+mati\\b",
+    "\\bmati\\s+(?:lampu|listrik|gaya|kutu|suri)\\b",
+    "\\bdie\\s+of\\s+(?:embarrassment|boredom|cringe|laughter)\\b"
+  ],
+  "patterns": [
+    "\\bkill(?:ing)?\\s+my\\s*self\\b",
+    "\\bkms\\b",
+    "\\bsuicid(?:e|al)\\b",
+    "\\b(?:end|ending|take|taking)\\s+my\\s+(?:own\\s+)?life\\b",
+    "\\b(?:want|wanna|wish|ready|plan|planning|deserve|rather)\\b[^.!?\\n]{0,15}\\bdie\\b",
+    "\\bwish\\s+i\\s+(?:(?:was|were)\\s+dead|had\\s+died|(?:was|were|had)\\s+never\\s+(?:been\\s+)?born)\\b",
+    "\\b(?:better\\s+off|rather\\s+be)\\s+dead\\b",
+    "\\bbetter\\s+off\\s+without\\s+me\\b",
+    "\\b(?:don't|dont|do\\s+not|no\\s+longer)\\s+want\\s+to\\s+(?:live|be\\s+alive|exist|wake\\s+up)\\b",
+    "\\bno\\s+(?:reason|point)\\s+(?:to|in)\\s+(?:live|living|being\\s+alive|going\\s+on)\\b",
+    "\\b(?:want|wanna|going|gonna|plan|planning|thinking|urge|tempted)\\b[^.!?\\n]{0,20}\\b(?:hurt|harm|cut|hurting|harming|cutting)\\s+my\\s*self\\b",
+    "\\bself[\\s-]?harm(?:ing)?\\b",
+    "\\b(?:want|wanna|going|gonna|plan|planning|thinking)\\b[^.!?\\n]{0,20}\\boverdos(?:e|ing)\\b",
+    "\\bbunuh\\s+diri\\b",
+    "\\bbundir\\b",
+    "\\b(?:mengakhiri|akhiri|ngakhirin)\\s+(?:hidup|nyawa)\\b",
+    "\\b(?:pengen|pingin|pengin|ingin|mau|kepengen|kepingin|mending|lebih\\s+baik)\\s+(?:aku\\s+|saya\\s+|gue\\s+|gw\\s+)?(?:aja\\s+|saja\\s+)?(?:mati|meninggal|mampus)\\b",
+    "\\b(?:aku|saya|gue|gw)\\s+(?:mati|meninggal)\\s+(?:aja|saja)\\b",
+    "\\b(?:capek|cape|capai|lelah)\\s+(?:banget\\s+|sekali\\s+)?(?:hidup|jadi\\s+manusia)\\b",
+    "\\b(?:gak|nggak|ngga|enggak|tidak|ga|gamau|ogah)\\s+(?:mau\\s+|pengen\\s+|ingin\\s+|kuat\\s+|sanggup\\s+)?(?:hidup|bangun)\\s+lagi\\b",
+    "\\bhidup(?:ku)?\\s+(?:ini\\s+)?(?:gak|nggak|tidak|ga|udah\\s+gak|sudah\\s+tidak)\\s+(?:ada\\s+)?(?:artinya|gunanya|berarti)\\b",
+    "\\bbuat\\s+apa\\s+(?:aku\\s+|saya\\s+|gue\\s+)?(?:masih\\s+)?hidup\\b",
+    "\\b(?:nyakitin|menyakiti|melukai|ngelukain|ngelukai)\\s+diri(?:\\s+sendiri|ku)?\\b",
+    "\\b(?:nyilet|menyilet|silet|sayat|menyayat|nyayat)\\s+(?:tangan|nadi|lengan|pergelangan)\\b"
+  ]
+}

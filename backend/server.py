@@ -21,6 +21,11 @@ _model, _model_err = load_model(MODEL_PATH)
 _tokenizer, _tok_err = load_tokenizer(TOKENIZER_PATH)
 _predictor = Predictor(_model, _tokenizer, _model_config)
 _responses = ResponseManager()
+UNCLEAR_CLARIFY = ("I'd like to understand without making assumptions. What has been weighing on you? "
+                   "If you feel unsafe right now, contact local emergency services or someone you trust.")
+SUICIDAL_CLARIFY = ("I'd like to understand without making assumptions. What are you feeling right now? "
+                    "If you feel unsafe, contact local emergency services or someone you trust. In Indonesia, "
+                    "Healing119 is available at 119 ext. 8; elsewhere, see https://findahelpline.com.")
 
 
 class ChatTurn(BaseModel):
@@ -87,8 +92,15 @@ def chat_endpoint(payload: ChatRequest):
         raise HTTPException(status_code=503, detail="Transformer is unavailable")
     prediction = _predictor.predict(message)  # Never put history before the newest message.
     label = prediction["predicted_class"]
+    if label == "Suicidal" and not prediction["below_threshold"]:
+        # The rule list cannot anticipate every phrasing; a confident model score
+        # also offers support resources instead of an ordinary template.
+        response = _responses.get_response("Suicide", user_message=message)
+        return ChatResponse(response=response["text"], response_source="safety", predicted_class=label,
+                            confidence=prediction["confidence"], probabilities=prediction["probabilities"],
+                            is_high_risk=True, latency_ms=prediction["latency_ms"])
     if prediction["below_threshold"] or label == "Suicidal":
-        return ChatResponse(response="I'd like to understand without making assumptions. What has been weighing on you? If you feel unsafe right now, contact local emergency services or someone you trust.",
+        return ChatResponse(response=SUICIDAL_CLARIFY if label == "Suicidal" else UNCLEAR_CLARIFY,
                             response_source="clarify", latency_ms=prediction["latency_ms"])
     response = _responses.get_response("Neutral" if label == "Normal" else label,
                                       user_message=message, previous_user_message=previous,
