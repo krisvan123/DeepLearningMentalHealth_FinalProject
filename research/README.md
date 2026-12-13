@@ -7,3 +7,16 @@ The active pipeline is Transformer-only. See `models/transformer/training_report
 Raw datasets are ignored. Downloads, normalized deduplication, conflicting-label removal, class counts and checksums are reproducible through `python -m scripts.prepare_dataset`. Source-specific and near-duplicate leakage remain limitations. Do not interpret source-defined text categories as medical diagnoses.
 
 `legacy/model_metadata.json` preserves historical Bi-LSTM figures solely for provenance; those figures are not comparable to the new task.
+
+## Experiments (same validation/test files, seed 42, batch 32, 4 epochs)
+
+| File | Run | Changed variable |
+|---|---|---|
+| `subset_baseline.json` | B | 2,000 texts per class |
+| `exp-e1-lr5e-5.json` | E1 | full data, learning rate 5e-5 (previous deployed model) |
+| `exp-e1-rerun.json` | E1 rerun | identical settings, reproducibility and timing on the same machine as E2–E4 |
+| `exp-lr2e-5.json` | E2 | learning rate 2e-5 |
+| `exp-lr1e-4.json` | E3 | learning rate 1e-4 (selected; also `transformer.json`) |
+| `exp-len64.json` | E4 | max length 64 tokens |
+
+`analysis/` holds error analysis and cost measurements from `python -m scripts.analyze_model`; it stores test indices only, never post text. Figures come from `python -m scripts.plot_experiments`.

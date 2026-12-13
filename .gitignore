@@ -54,3 +54,7 @@ data/
 frontend/public/onnx/
 models/transformer-full/
 *.tsbuildinfo
+
+# Local experiment checkpoints and logs
+models/exp-*/
+runs/

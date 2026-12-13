@@ -15,8 +15,8 @@ Task: research classification of English text into Anxiety, Depression, Normal a
 Dataset: https://huggingface.co/datasets/ourafla/Mental-Health_Text-Classification_Dataset
 Dataset revision and publisher-declared CC BY 4.0 attribution: ../../research/dataset_manifest.json.
 
-Training: 41,156 examples, four epochs, all encoder weights fine-tuned on CPU. Checkpoint selected at epoch 4 by validation macro-F1 (0.792445).
-Test: 992 reserved examples, accuracy 0.736895, macro-F1 0.737776.
+Training: 41,156 examples, learning rate 1e-4, up to four epochs, all encoder weights fine-tuned on CPU. Checkpoint selected at epoch 3 by validation macro-F1 (0.797664) among five configurations (see research/results/).
+Test: 992 reserved examples, accuracy 0.744960, macro-F1 0.743930.
 Full methodology, per-class results, confusion matrices, runtime and source hashes are in training_report.json.
 
 Limitations: English only, source-defined nonclinical labels, no author IDs, near-duplicate leakage not ruled out, source test is not independent clinical validation. Softmax scores and the 0.55 abstention heuristic are not calibrated certainty or risk estimates. Do not use for diagnosis or crisis assessment.

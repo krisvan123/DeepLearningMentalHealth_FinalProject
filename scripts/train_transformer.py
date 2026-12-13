@@ -181,7 +181,8 @@ def main():
     (args.output / "training_report.json").write_text(json.dumps(evidence, indent=2) + "\n")
     report_dir = BASE / "research/results"
     report_dir.mkdir(parents=True, exist_ok=True)
-    (report_dir / "transformer.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    # One file per run, named after the output directory, so experiments never overwrite each other.
+    (report_dir / f"{args.output.resolve().name}.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print(json.dumps({"output": str(args.output), "samples": evidence["samples"], "holdout": holdout}, indent=2), flush=True)
 
 

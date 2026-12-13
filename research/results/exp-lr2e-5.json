@@ -1,0 +1,284 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-12T05:33:54.425017+00:00",
+  "class_labels": [
+    "Anxiety",
+    "Depression",
+    "Normal",
+    "Suicidal"
+  ],
+  "architecture": "BertForSequenceClassification",
+  "language": "en",
+  "base_model": "google/bert_uncased_L-2_H-128_A-2",
+  "base_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+  "checkpoint_sha256": "9f5871f3708edbab833c78cc1b06c032bc6daf14e23a00063cca57d6b12257b3",
+  "samples": {
+    "train": 41156,
+    "validation": 7263,
+    "test": 992
+  },
+  "per_class_counts": {
+    "train": {
+      "Normal": 15207,
+      "Suicidal": 9308,
+      "Depression": 12118,
+      "Anxiety": 4523
+    },
+    "validation": {
+      "Normal": 2684,
+      "Anxiety": 798,
+      "Depression": 2138,
+      "Suicidal": 1643
+    },
+    "test": {
+      "Normal": 248,
+      "Suicidal": 248,
+      "Anxiety": 248,
+      "Depression": 248
+    }
+  },
+  "dataset": {
+    "dataset": "ourafla/Mental-Health_Text-Classification_Dataset",
+    "revision": "e47ef4f68a0d28d9f174cb8af2323400b14f1a73",
+    "seed": 42,
+    "language": "en",
+    "class_labels": [
+      "Anxiety",
+      "Depression",
+      "Normal",
+      "Suicidal"
+    ],
+    "sources": {
+      "train": {
+        "url": "https://huggingface.co/datasets/ourafla/Mental-Health_Text-Classification_Dataset/resolve/e47ef4f68a0d28d9f174cb8af2323400b14f1a73/mental_heath_unbanlanced.csv",
+        "sha256": "d41cdc3ec3b8dde8f5553accaccd1a01a59c1440d83d7af6856fab77605c9471",
+        "rows": 49612
+      },
+      "test": {
+        "url": "https://huggingface.co/datasets/ourafla/Mental-Health_Text-Classification_Dataset/resolve/e47ef4f68a0d28d9f174cb8af2323400b14f1a73/mental_health_combined_test.csv",
+        "sha256": "2806f9518b92915b11ea35b16955ac3826fb5d981fc5f9152ee2282f7cffa418",
+        "rows": 992
+      }
+    },
+    "split_sha256": {
+      "train": "399b7f25546197c9a2105dda4966aa008dfd0e8c92ecd331c800e9ad5ad3a13f",
+      "validation": "2639b50944050ce9e1d757a87ff7c7e03617a0b606fde9153dc2a528b74bcdb8",
+      "test": "08caae55bb9695d6ad5ec402bb8ec40cdb618f2207b5e7e98dd2e704cb252723"
+    },
+    "dropped_empty": {
+      "train": 0,
+      "test": 0
+    },
+    "removed": {
+      "conflicting_texts": 13,
+      "duplicate_or_conflicting_test_rows": 0,
+      "duplicate_overlapping_or_conflicting_train_rows": 1193
+    },
+    "samples": {
+      "train": 41156,
+      "validation": 7263,
+      "test": 992
+    },
+    "per_class": {
+      "train": {
+        "Normal": 15207,
+        "Suicidal": 9308,
+        "Depression": 12118,
+        "Anxiety": 4523
+      },
+      "validation": {
+        "Normal": 2684,
+        "Anxiety": 798,
+        "Depression": 2138,
+        "Suicidal": 1643
+      },
+      "test": {
+        "Normal": 248,
+        "Suicidal": 248,
+        "Anxiety": 248,
+        "Depression": 248
+      }
+    },
+    "limitations": "Exact normalized deduplication only; no author/group IDs. Near-duplicate and cross-domain generalization remain unverified."
+  },
+  "configuration": {
+    "seed": 42,
+    "epochs": 4,
+    "batch_size": 32,
+    "max_length": 128,
+    "learning_rate": 2e-05,
+    "max_train_per_class": 0,
+    "selected_epoch": 4,
+    "selection_metric": "validation_macro_f1",
+    "threshold": 0.55,
+    "threshold_status": "uncalibrated abstention heuristic; not an OOD detector"
+  },
+  "runtime": {
+    "device": "cpu",
+    "threads": 2,
+    "seconds": 550.8460562299999,
+    "packages": {
+      "torch": "2.6.0",
+      "transformers": "4.57.1",
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.3"
+    }
+  },
+  "models": {
+    "Transformer": {
+      "parameters": 4386436,
+      "validation": {
+        "loss": 0.5227366295068303,
+        "accuracy": 0.7824590389646152,
+        "macro_f1": 0.7666470647493716,
+        "confusion_matrix": [
+          [
+            654,
+            98,
+            34,
+            12
+          ],
+          [
+            85,
+            1503,
+            77,
+            473
+          ],
+          [
+            75,
+            71,
+            2490,
+            48
+          ],
+          [
+            34,
+            496,
+            77,
+            1036
+          ]
+        ],
+        "per_class": {
+          "Anxiety": {
+            "precision": 0.7712264150943396,
+            "recall": 0.8195488721804511,
+            "f1-score": 0.7946537059538274,
+            "support": 798.0
+          },
+          "Depression": {
+            "precision": 0.6932656826568265,
+            "recall": 0.7029934518241348,
+            "f1-score": 0.6980956804458894,
+            "support": 2138.0
+          },
+          "Normal": {
+            "precision": 0.929798356982823,
+            "recall": 0.9277198211624441,
+            "f1-score": 0.9287579261469601,
+            "support": 2684.0
+          },
+          "Suicidal": {
+            "precision": 0.6602931803696622,
+            "recall": 0.6305538648813147,
+            "f1-score": 0.6450809464508095,
+            "support": 1643.0
+          }
+        }
+      },
+      "holdout": {
+        "loss": 0.811618285794412,
+        "accuracy": 0.6703629032258065,
+        "macro_f1": 0.6708620478796755,
+        "confusion_matrix": [
+          [
+            196,
+            38,
+            10,
+            4
+          ],
+          [
+            44,
+            152,
+            14,
+            38
+          ],
+          [
+            25,
+            22,
+            186,
+            15
+          ],
+          [
+            14,
+            84,
+            19,
+            131
+          ]
+        ],
+        "per_class": {
+          "Anxiety": {
+            "precision": 0.7025089605734767,
+            "recall": 0.7903225806451613,
+            "f1-score": 0.7438330170777988,
+            "support": 248.0
+          },
+          "Depression": {
+            "precision": 0.5135135135135135,
+            "recall": 0.6129032258064516,
+            "f1-score": 0.5588235294117647,
+            "support": 248.0
+          },
+          "Normal": {
+            "precision": 0.8122270742358079,
+            "recall": 0.75,
+            "f1-score": 0.779874213836478,
+            "support": 248.0
+          },
+          "Suicidal": {
+            "precision": 0.6968085106382979,
+            "recall": 0.5282258064516129,
+            "f1-score": 0.6009174311926605,
+            "support": 248.0
+          }
+        }
+      },
+      "training_history": {
+        "loss": [
+          0.9063736281551139,
+          0.6442882029513644,
+          0.5623642072430597,
+          0.5199811309358795
+        ],
+        "accuracy": [
+          0.6264214209349791,
+          0.7367334046068617,
+          0.7718437165905336,
+          0.7890465545728448
+        ],
+        "val_loss": [
+          0.6845865436416346,
+          0.5761435393146062,
+          0.5358246260563828,
+          0.5227366348329234
+        ],
+        "val_accuracy": [
+          0.7333057965028226,
+          0.7671760980311166,
+          0.7790169351507642,
+          0.7824590389646152
+        ],
+        "val_macro_f1": [
+          0.6990791327176269,
+          0.7475034278223802,
+          0.7633137636515461,
+          0.7666470647493716
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "English research text categories; not diagnoses or clinical evaluation.",
+    "Source labels/license are publisher-declared; original collection consent was not independently audited.",
+    "Exact text leakage checked; author-level and near-duplicate leakage cannot be ruled out.",
+    "Indonesian, conversational context and OOD detection were not validated."
+  ]
+}

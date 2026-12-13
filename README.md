@@ -47,7 +47,7 @@ pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
 python -m scripts.prepare_dataset
 python -m scripts.download_base_model
-python -m scripts.train_transformer --epochs 4 --output models/new-run
+python -m scripts.train_transformer --epochs 4 --learning-rate 1e-4 --output models/new-run
 python -m scripts.export_browser_model --model models/new-run
 python -m scripts.publish_experiment --model models/new-run
 ```
