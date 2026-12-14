@@ -52,7 +52,17 @@ python -m scripts.export_browser_model --model models/new-run
 python -m scripts.publish_experiment --model models/new-run
 ```
 
-Training refuses to overwrite a nonempty output directory. To run a smaller experiment, add `--max-train-per-class 2000`; validation and test remain complete. The base checkpoint is [Google BERT L-2 H-128 A-2](https://huggingface.co/google/bert_uncased_L-2_H-128_A-2), pinned to revision `30b0a37ccaaa32f332884b96992754e246e48c5f` (Apache 2.0). All encoder weights are fine-tuned; no CNN, LSTM or recurrent fallback remains.
+Training refuses to overwrite a nonempty output directory. To run a smaller experiment, add `--max-train-per-class 2000`; validation and test remain complete. The base checkpoint is [Google BERT L-2 H-128 A-2](https://huggingface.co/google/bert_uncased_L-2_H-128_A-2), pinned to revision `30b0a37ccaaa32f332884b96992754e246e48c5f` (Apache 2.0). All encoder weights are fine-tuned; the deployed app uses no CNN, LSTM or recurrent fallback.
+
+### Comparison models
+
+Two comparison models use the same splits and the same rule (select on validation macro-F1, test once):
+
+```bash
+python -m scripts.train_baselines   # TF-IDF + Logistic Regression, then a Bi-LSTM trained from scratch
+```
+
+Results are written to `research/results/baseline-tfidf-lr.json` and `baseline-bilstm.json`. The Bi-LSTM here is a comparison run on the current 4-class data; it is unrelated to the earlier 8-class Bi-LSTM prototype. These checkpoints are not deployed.
 
 Checkpoint selection uses validation macro-F1 only. The test split is evaluated after selection. `training_report.json` records the selected epoch, training history, real metrics, runtime versions and source fingerprints. The exporter checks PyTorch/ONNX numerical parity, and the publisher refuses mismatched weights or inconsistent confusion matrices. Review a new experiment before replacing the active `models/transformer/` directory and exporting its browser counterpart together.
 

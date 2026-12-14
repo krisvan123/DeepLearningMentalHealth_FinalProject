@@ -58,3 +58,4 @@ models/transformer-full/
 # Local experiment checkpoints and logs
 models/exp-*/
 runs/
+models/baselines/
