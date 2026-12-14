@@ -316,9 +316,11 @@ Per-class test results of the selected model (E3):
 
 | Model | Val macro-F1 | Test macro-F1 | Test accuracy | Suicidal recall | Parameters | Size | Latency, 1 message | Training time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| C1 TF-IDF + LR | 0.774 | 0.696 | 0.693 | 0.54 | 0.8 M | 14.5 MB | 0.34 ms | 1.5 min |
-| C2 Bi-LSTM | 0.755 | 0.661 | 0.655 | 0.58 | 3.1 M | 12.5 MB | 0.69 ms | 22.6 min |
-| **E3 BERT-Tiny** | **0.798** | **0.744** | **0.745** | **0.72** | 4.4 M | 17.6 MB | 0.79 ms | 9.2 min |
+| C1 TF-IDF + LR | 0.774 | 0.696 | 0.693 | 0.54 | 0.8 M | 14.5 MB | 0.32 ms | 1.5 min |
+| C2 Bi-LSTM | 0.755 | 0.661 | 0.655 | 0.58 | 3.1 M | 12.5 MB | 0.53 ms | 22.6 min |
+| **E3 BERT-Tiny** | **0.798** | **0.744** | **0.745** | **0.72** | 4.4 M | 17.6 MB | 0.85 ms | 9.2 min |
+
+Latency was measured for all three models in one process on the same machine (`scripts/benchmark_latency.py`, median of 300 runs, 2 CPU threads); figures: `scripts/make_figures.py`.
 
 Per-class test F1 (Anxiety / Depression / Normal / Suicidal): TF-IDF 0.775 / 0.589 / 0.798 / 0.620; Bi-LSTM 0.705 / 0.560 / 0.733 / 0.647; BERT-Tiny 0.772 / 0.643 / 0.798 / 0.762.
 
@@ -333,7 +335,7 @@ Training times were measured on the same machine (2 CPU threads, no GPU). The E1
 | **E3** | **0.744** | 9.2 min | 0.79 ms | ≈1,020 | 4.39 M | 17.6 MB |
 | E4 | 0.696 | **5.3 min** | 0.79 ms | **≈1,790** | 4.39 M | 17.6 MB |
 
-Loading the model added roughly 150–200 MB to the Python process memory. The browser version downloads a 17.6 MB ONNX file once; afterwards inference runs locally. Browser latency on the user's device was not measured and will be slower than the server figures above, especially on phones.
+Latencies in this table come from separate runs and vary with machine load (re-measuring E3 later gave between 0.85 and 1.21 ms); all variants stay near or below 1 ms. Section 6.4 compares model types in a single run. Loading the model added roughly 150–200 MB to the Python process memory. The browser version downloads a 17.6 MB ONNX file once; afterwards inference runs locally. Browser latency on the user's device was not measured and will be slower than the server figures above, especially on phones.
 
 ---
 
@@ -367,7 +369,7 @@ The E3 gain is not uniform across classes. Compared with E1, Suicidal recall ros
 - **TF-IDF + LR** sees only which words and word pairs occur. Where keywords are decisive it is competitive (Anxiety F1 0.775 vs 0.772 for BERT-Tiny), but it cannot model negation, implied intent or long-range context, and its keywords are tied to the training collection.
 - **Bi-LSTM** reads word order but must learn language from 41k texts alone; words outside its vocabulary become unknown, and validation F1 peaked at epoch 3 and then declined.
 - **BERT-Tiny** starts with language knowledge from pretraining and WordPiece covers rare words. The largest gain is on Suicidal (F1 0.762 vs 0.620 and 0.647), where intent is often implied.
-- **Generalization:** from validation to the differently sourced test set, TF-IDF loses 0.079, Bi-LSTM 0.094 and BERT-Tiny 0.054 macro-F1. The pretrained model is the most robust to the domain shift described in 7.4. TF-IDF is the fastest (0.34 ms), but all three run well under 1 ms, so speed does not change the choice.
+- **Generalization:** from validation to the differently sourced test set, TF-IDF loses 0.079, Bi-LSTM 0.094 and BERT-Tiny 0.054 macro-F1. The pretrained model is the most robust to the domain shift described in 7.4. TF-IDF is the fastest (0.32 ms), but all three run well under 1 ms, so speed does not change the choice.
 
 ### 7.4 Error patterns
 

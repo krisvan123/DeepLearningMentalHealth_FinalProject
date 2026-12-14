@@ -81,6 +81,14 @@ def main():
         d["correct"] += int(ok)
     for d in buckets.values():
         d["accuracy"] = d["correct"] / d["n"]
+    # Recall per class by word count (exposes the length shortcut on Normal)
+    word_buckets = (("<=20 words", 0, 20), ("21-60 words", 21, 60), (">60 words", 61, 10**9))
+    recall_by_words = {}
+    for label_index, label in enumerate(LABELS):
+        recall_by_words[label] = {}
+        for name, low, high in word_buckets:
+            idx = [i for i, r in enumerate(rows) if truth[i] == label_index and low <= len(r["text"].split()) <= high]
+            recall_by_words[label][name] = {"n": len(idx), "recall": float(np.mean([pred[i] == truth[i] for i in idx])) if idx else None}
     # Confidence
     conf_stats = {"mean_confidence_correct": float(conf[correct].mean()),
                   "mean_confidence_wrong": float(conf[~correct].mean())}
@@ -113,6 +121,7 @@ def main():
         "accuracy": float(correct.mean()),
         "confusion_pairs": [{"true": a, "predicted": b, "count": c} for (a, b), c in pairs.most_common()],
         "accuracy_by_token_length": buckets,
+        "recall_by_word_count": recall_by_words,
         "share_truncated": float(np.mean([n > max_length for n in n_tokens])),
         "confidence": conf_stats,
         "abstention": abstention,

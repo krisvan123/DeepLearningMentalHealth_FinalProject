@@ -62,7 +62,16 @@ Two comparison models use the same splits and the same rule (select on validatio
 python -m scripts.train_baselines   # TF-IDF + Logistic Regression, then a Bi-LSTM trained from scratch
 ```
 
-Results are written to `research/results/baseline-tfidf-lr.json` and `baseline-bilstm.json`. The Bi-LSTM here is a comparison run on the current 4-class data; it is unrelated to the earlier 8-class Bi-LSTM prototype. These checkpoints are not deployed.
+Results are written to `research/results/baseline-tfidf-lr.json` and `baseline-bilstm.json`.
+
+### Figures, latency and example predictions
+
+```bash
+python -m scripts.analyze_model --model models/transformer --output research/analysis/e3_lr1e-4.json
+python -m scripts.benchmark_latency      # all compared models, same process and machine
+python -m scripts.make_figures           # docs/figures/*.png from research/results and research/analysis
+python -m scripts.predict "I can't stop worrying about my exams."
+``` The Bi-LSTM here is a comparison run on the current 4-class data; it is unrelated to the earlier 8-class Bi-LSTM prototype. These checkpoints are not deployed.
 
 Checkpoint selection uses validation macro-F1 only. The test split is evaluated after selection. `training_report.json` records the selected epoch, training history, real metrics, runtime versions and source fingerprints. The exporter checks PyTorch/ONNX numerical parity, and the publisher refuses mismatched weights or inconsistent confusion matrices. Review a new experiment before replacing the active `models/transformer/` directory and exporting its browser counterpart together.
 

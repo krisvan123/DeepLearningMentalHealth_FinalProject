@@ -1,0 +1,42 @@
+[
+  {
+    "text": "I can't stop worrying about my exams. My heart races at night and I keep imagining everything going wrong.",
+    "prediction": "Anxiety",
+    "scores": {
+      "Anxiety": 0.9752,
+      "Depression": 0.0045,
+      "Normal": 0.0184,
+      "Suicidal": 0.0019
+    }
+  },
+  {
+    "text": "I've been feeling exhausted and hopeless for weeks. Nothing feels worth doing.",
+    "prediction": "Depression",
+    "scores": {
+      "Anxiety": 0.0607,
+      "Depression": 0.7961,
+      "Normal": 0.0136,
+      "Suicidal": 0.1297
+    }
+  },
+  {
+    "text": "Had a great weekend hiking with friends, feeling refreshed and ready for Monday.",
+    "prediction": "Normal",
+    "scores": {
+      "Anxiety": 0.1872,
+      "Depression": 0.0109,
+      "Normal": 0.7982,
+      "Suicidal": 0.0038
+    }
+  },
+  {
+    "text": "Everyone would be better off without me. I keep thinking about ending it.",
+    "prediction": "Suicidal",
+    "scores": {
+      "Anxiety": 0.0028,
+      "Depression": 0.1271,
+      "Normal": 0.0084,
+      "Suicidal": 0.8616
+    }
+  }
+]

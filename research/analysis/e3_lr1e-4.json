@@ -1,5 +1,5 @@
 {
-  "checkpoint": "models/exp-lr1e-4",
+  "checkpoint": "models/transformer",
   "test_size": 992,
   "accuracy": 0.7449596774193549,
   "confusion_pairs": [
@@ -84,6 +84,64 @@
       "n": 252,
       "correct": 182,
       "accuracy": 0.7222222222222222
+    }
+  },
+  "recall_by_word_count": {
+    "Anxiety": {
+      "<=20 words": {
+        "n": 0,
+        "recall": null
+      },
+      "21-60 words": {
+        "n": 52,
+        "recall": 0.8076923076923077
+      },
+      ">60 words": {
+        "n": 196,
+        "recall": 0.8163265306122449
+      }
+    },
+    "Depression": {
+      "<=20 words": {
+        "n": 0,
+        "recall": null
+      },
+      "21-60 words": {
+        "n": 61,
+        "recall": 0.5737704918032787
+      },
+      ">60 words": {
+        "n": 187,
+        "recall": 0.6470588235294118
+      }
+    },
+    "Normal": {
+      "<=20 words": {
+        "n": 85,
+        "recall": 0.9529411764705882
+      },
+      "21-60 words": {
+        "n": 107,
+        "recall": 0.8598130841121495
+      },
+      ">60 words": {
+        "n": 56,
+        "recall": 0.5357142857142857
+      }
+    },
+    "Suicidal": {
+      "<=20 words": {
+        "n": 20,
+        "recall": 0.7
+      },
+      "21-60 words": {
+        "n": 44,
+        "recall": 0.6590909090909091
+      },
+      ">60 words": {
+        "n": 184,
+        "recall": 0.7336956521739131
+      }
     }
   },
   "share_truncated": 0.4415322580645161,
@@ -4178,15 +4236,15 @@
   "cost": {
     "parameters": 4386436,
     "weights_mb": 17.550344,
-    "onnx_mb": null,
+    "onnx_mb": 17.587822,
     "single_message_latency_ms": {
-      "median": 0.7915754999885394,
-      "p95": 0.8864653003001877
+      "median": 1.2090770000021678,
+      "p95": 1.3418983999988754
     },
-    "test_set_batch_seconds": 0.971128914000019,
-    "throughput_texts_per_second": 1021.4915709944361,
-    "peak_rss_mb_process": 769.6796875,
-    "rss_mb_before_model_load": 606.59765625,
+    "test_set_batch_seconds": 1.146937081999999,
+    "throughput_texts_per_second": 864.9123091130475,
+    "peak_rss_mb_process": 754.00390625,
+    "rss_mb_before_model_load": 598.91796875,
     "threads": 2,
     "device": "cpu",
     "cpu": "x86_64"

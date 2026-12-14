@@ -1,0 +1,22 @@
+{
+  "sample": "I can't stop worrying about everything and I barely sleep anymore.",
+  "runs": 300,
+  "threads": 2,
+  "device": "cpu",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "results": {
+    "TF-IDF + Logistic Regression": {
+      "median_ms": 0.3245290000002399,
+      "p95_ms": 0.5362669500009076
+    },
+    "Bi-LSTM": {
+      "median_ms": 0.5290614999999832,
+      "p95_ms": 0.7281598000023592
+    },
+    "BERT-Tiny": {
+      "median_ms": 0.8483180000027346,
+      "p95_ms": 1.1861090000035548
+    }
+  }
+}
