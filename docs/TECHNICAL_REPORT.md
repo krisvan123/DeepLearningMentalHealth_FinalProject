@@ -10,7 +10,7 @@
 
 ## Abstract
 
-Many people describe emotional distress in writing long before they talk to a professional, but counseling services cannot read every message they receive. This project builds MindCare, a working web application that classifies an English text into one of four source-defined categories (Anxiety, Depression, Normal, Suicidal) using a compact pretrained BERT encoder (2 layers, hidden size 128, 4.4 M parameters) fully fine-tuned with PyTorch. The public Mental Health Text Classification Dataset (CC BY 4.0) was deduplicated, cleaned of conflicting labels and split into 41,156 training, 7,263 validation and 992 test texts. A baseline trained on an 8,000-text subset reached a test macro-F1 of 0.586; training on the full data raised it to 0.738. Among learning rates of 2 × 10⁻⁵, 5 × 10⁻⁵ and 1 × 10⁻⁴, the highest rate gave the best validation macro-F1 (0.798) and was selected; it reached 0.744 test macro-F1 and raised Suicidal recall from 0.61 to 0.72. Halving the input length to 64 tokens cut training time by 43% but cost 0.04 test macro-F1. Error analysis shows a length shortcut: training texts labelled Normal are short, so long Normal posts are often misread as distress. The most frequent error is Suicidal text predicted as Depression, which matters because it is the costliest error for the intended use. The model runs entirely in the browser through ONNX (≈18 MB) with a median single-message latency of ≈0.8 ms on CPU. Results support MindCare as an academic prototype for self-reflection and triage research, not as a diagnostic or crisis-detection tool.
+Many people describe emotional distress in writing long before they talk to a professional, but counseling services cannot read every message they receive. This project builds MindCare, a working web application that classifies an English text into one of four source-defined categories (Anxiety, Depression, Normal, Suicidal) using a compact pretrained BERT encoder (2 layers, hidden size 128, 4.4 M parameters) fully fine-tuned with PyTorch. The public Mental Health Text Classification Dataset (CC BY 4.0) was deduplicated, cleaned of conflicting labels and split into 41,156 training, 7,263 validation and 992 test texts. A baseline trained on an 8,000-text subset reached a test macro-F1 of 0.586; training on the full data raised it to 0.738. Among learning rates of 2 × 10⁻⁵, 5 × 10⁻⁵ and 1 × 10⁻⁴, the highest rate gave the best validation macro-F1 (0.798) and was selected; it reached 0.744 test macro-F1 and raised Suicidal recall from 0.61 to 0.72. On the same test set it outperformed two comparison models, TF-IDF + logistic regression (0.696) and a Bi-LSTM trained from scratch (0.661). Halving the input length to 64 tokens cut training time by 43% but cost 0.04 test macro-F1. Error analysis shows a length shortcut: training texts labelled Normal are short, so long Normal posts are often misread as distress. The most frequent error is Suicidal text predicted as Depression, which matters because it is the costliest error for the intended use. The model runs entirely in the browser through ONNX (≈18 MB) with a median single-message latency of ≈0.8 ms on CPU. Results support MindCare as an academic prototype for self-reflection and triage research, not as a diagnostic or crisis-detection tool.
 
 ---
 
@@ -222,6 +222,7 @@ The PyTorch checkpoint is exported to ONNX and compared with PyTorch on test inp
 - **RQ1:** How much does the amount of training data affect performance?
 - **RQ2:** How sensitive is fine-tuning to the learning rate?
 - **RQ3:** What is the trade-off between input length (context) and speed/accuracy?
+- **RQ4:** Does a pretrained Transformer outperform a classical text classifier and a recurrent network trained from scratch on the same data?
 
 ### 5.2 Baseline and scenarios
 
@@ -236,6 +237,13 @@ All runs use the same pretrained model, seed (42), validation and test sets, opt
 | E4 | Shorter input | max length | 64 tokens (vs 128) | RQ3 |
 
 E2–E4 use the full training data, so they are compared with E1.
+
+Comparison models (`scripts/train_baselines.py`), trained and evaluated on the identical splits with the same selection rule:
+
+| ID | Model | Setup |
+|---|---|---|
+| C1 | TF-IDF + Logistic Regression | word 1–2-gram TF-IDF (min_df 2, 200k features, sublinear tf); C chosen from {0.5, 1, 2, 4, 8} on validation (selected C = 4) |
+| C2 | Bi-LSTM (no pretraining) | own vocabulary (30k words), embedding 128, bidirectional LSTM 128, dropout 0.3, Adam 1e-3, batch 64, 6 epochs, max 128 words; best epoch 3 |
 
 ### 5.3 Evaluation metrics
 
@@ -304,7 +312,17 @@ Per-class test results of the selected model (E3):
 
 *Figure 3. Confusion matrices of E3 on validation (left) and test (right); each cell shows count and row percentage.*
 
-### 6.4 Model comparison and computational performance
+### 6.4 Comparison with other model types
+
+| Model | Val macro-F1 | Test macro-F1 | Test accuracy | Suicidal recall | Parameters | Size | Latency, 1 message | Training time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| C1 TF-IDF + LR | 0.774 | 0.696 | 0.693 | 0.54 | 0.8 M | 14.5 MB | 0.34 ms | 1.5 min |
+| C2 Bi-LSTM | 0.755 | 0.661 | 0.655 | 0.58 | 3.1 M | 12.5 MB | 0.69 ms | 22.6 min |
+| **E3 BERT-Tiny** | **0.798** | **0.744** | **0.745** | **0.72** | 4.4 M | 17.6 MB | 0.79 ms | 9.2 min |
+
+Per-class test F1 (Anxiety / Depression / Normal / Suicidal): TF-IDF 0.775 / 0.589 / 0.798 / 0.620; Bi-LSTM 0.705 / 0.560 / 0.733 / 0.647; BERT-Tiny 0.772 / 0.643 / 0.798 / 0.762.
+
+### 6.5 Model variants: computational performance
 
 Training times were measured on the same machine (2 CPU threads, no GPU). The E1 time comes from a rerun with identical settings, which reproduced the original E1 metrics exactly (validation macro-F1 0.792445, test macro-F1 0.737776). B was only run on the earlier machine (2.9 min there; the original E1 took 11.6 min on that machine). Inference was measured in PyTorch on the same CPU: latency for one short message (median of 200 runs) and throughput for the full 992-text test set in batches of 64.
 
@@ -344,7 +362,14 @@ The model is **sensitive to the learning rate**: halving it from the recommended
 
 The E3 gain is not uniform across classes. Compared with E1, Suicidal recall rose from 0.61 to 0.72 (misreads of Suicidal as Depression fell from 63 to 36), while Depression recall fell from 0.73 to 0.63, with more Depression texts predicted as Suicidal (18 → 29). For the intended use this is the preferred trade-off: wrongly offering support for a depressed message is less harmful than missing a suicidal one.
 
-### 7.3 Error patterns
+### 7.3 Why the model types differ
+
+- **TF-IDF + LR** sees only which words and word pairs occur. Where keywords are decisive it is competitive (Anxiety F1 0.775 vs 0.772 for BERT-Tiny), but it cannot model negation, implied intent or long-range context, and its keywords are tied to the training collection.
+- **Bi-LSTM** reads word order but must learn language from 41k texts alone; words outside its vocabulary become unknown, and validation F1 peaked at epoch 3 and then declined.
+- **BERT-Tiny** starts with language knowledge from pretraining and WordPiece covers rare words. The largest gain is on Suicidal (F1 0.762 vs 0.620 and 0.647), where intent is often implied.
+- **Generalization:** from validation to the differently sourced test set, TF-IDF loses 0.079, Bi-LSTM 0.094 and BERT-Tiny 0.054 macro-F1. The pretrained model is the most robust to the domain shift described in 7.4. TF-IDF is the fastest (0.34 ms), but all three run well under 1 ms, so speed does not change the choice.
+
+### 7.4 Error patterns
 
 The 992 test predictions of E3 were analysed by confusion pair, text length and confidence; a sample of misclassified texts was read manually. Examples are paraphrased here, because the posts are personal.
 
@@ -375,31 +400,31 @@ Four patterns stand out:
 
 4. **Domain shift between validation and test.** Validation accuracy (0.811) is 6.6 points above test accuracy (0.745). The test file comes from a different collection: its Anxiety and Depression posts are entirely lower-case and longer, half of its Suicidal posts have the title fused to the body, and its Normal posts are longer. (Casing alone does not affect this uncased model, but length and source style do.) This matches the finding of Harrigian et al. [11] that mental-health classifiers lose accuracy across collections. The test score is the more realistic estimate.
 
-### 7.4 Confidence and abstention
+### 7.5 Confidence and abstention
 
 Correct predictions have a mean confidence of 0.85, wrong ones 0.67, so confidence carries useful information. With the 0.55 threshold the app withholds a label for 116 of 992 test texts (11.7%); 68 of those (59%) would have been wrong, and accuracy on the remaining texts rises from 0.745 to 0.789. However, the threshold was chosen by hand, the probabilities are not calibrated, and some errors are made with confidence above 0.95. Abstention reduces errors but cannot be relied on to catch them.
 
-### 7.5 Strengths
+### 7.6 Strengths
 
 - Clear gain from pretrained, fully fine-tuned BERT; reproducible to the last digit with a fixed seed.
 - Strong precision on Suicidal (0.81) and Normal recall of short everyday texts (0.95+).
 - Very low cost: under 1 ms per message on a CPU, 17.6 MB, runs privately in the browser.
 
-### 7.6 Weaknesses
+### 7.7 Weaknesses
 
 - Depression is the weakest class (F1 0.64), confused with both neighbours.
 - 28% of Suicidal test texts are not recognised as Suicidal.
 - Shortcut learning on text length, and a 6.6-point drop from validation to test.
 
-### 7.7 Trade-offs
+### 7.8 Trade-offs
 
 E3 is both the most accurate model and no more expensive than E1, so there is no accuracy/cost conflict among the 128-token runs. E4 is the efficiency option: compared with E1 it trains 43% faster with ≈1.9× throughput, at the cost of 0.042 test macro-F1 (and Suicidal recall 0.59 instead of 0.61). Since inference is already below 1 ms, that speed gain is not worth the loss here. A larger encoder (e.g. BERT-base) would likely be more accurate but at 25× the size would no longer suit on-device use.
 
-### 7.8 Robustness
+### 7.9 Robustness
 
 Robustness was examined through the change of collection (validation → test: −0.066 accuracy), text length (accuracy 0.91 → 0.72 from short to truncated texts) and the source-style differences described above. Robustness to other platforms, to private chat language and to Indonesian was not tested and is expected to be worse; the Indonesian case in particular is outside the tokenizer's vocabulary.
 
-### 7.9 Limitations
+### 7.10 Limitations
 
 - Single seed per configuration; no confidence intervals.
 - Labels are community-based proxies, not clinical assessments; some test labels appear wrong on reading.
@@ -470,6 +495,8 @@ For self-reflection, the probabilities give a quick, private signal of how a tex
 
 **Best-performing approach.** E3 (learning rate 1 × 10⁻⁴, epoch 3), selected by validation macro-F1. It also gave the highest Suicidal recall (0.72).
 
+**Comparison with other models.** BERT-Tiny outperformed TF-IDF + Logistic Regression (0.696) and a Bi-LSTM trained from scratch (0.661) on the same test set, mainly because pretraining gives it context understanding that transfers to differently sourced text.
+
 **Experimental findings.** Training data size had the largest effect (+0.15 macro-F1). The model is sensitive to the learning rate: 2 × 10⁻⁵ underfits within four epochs, while 1 × 10⁻⁴ converges fastest and overfits after epoch 3. Shorter inputs (64 tokens) halve training time but lose 0.05 macro-F1.
 
 **Real-world suitability.** Suitable as an academic prototype for private self-reflection and for exploring triage; not suitable for diagnosis or as a crisis detector, since 18% of Suicidal test texts received no support resources even with the crisis rule.
@@ -499,6 +526,7 @@ AI tools were used during development as permitted by the course (AI Use Type: I
 | Claude (Anthropic) | Write `scripts/analyze_model.py`, `scripts/plot_experiments.py` and `frontend/scripts/safety-coverage.cjs` | Error analysis, figures, safety evaluation | Analysis script reproduced the stored test accuracy (0.736895) of the original checkpoint before use; figures inspected visually |
 | Claude (Anthropic) | Found and fixed a bug where every training run overwrote `research/results/transformer.json` | Training pipeline | Restored the file from Git; each run now writes its own file |
 | Claude (Anthropic) | Switch the deployed model to E3 and re-export to ONNX | Application | ONNX/PyTorch logit difference 1.2 × 10⁻⁶; 27 Python tests, all frontend tests, production build and smoke test passed |
+| Claude (Anthropic) | Write `scripts/train_baselines.py` and run the TF-IDF + LR and Bi-LSTM comparison | Comparison models | Same splits and selection rule as the Transformer; numbers read from `research/results/baseline-*.json` |
 | Claude (Anthropic) | Draft this technical report | Report | Every number cross-checked against `research/results/` and `research/analysis/`; references checked to exist |
 | _[tool used earlier]_ | _[e.g. coding assistant for the Next.js interface]_ | _[component]_ | _[how you checked it]_ |
 | _[tool used earlier]_ | _[e.g. debugging the training script]_ | _[component]_ | _[how you checked it]_ |
