@@ -272,7 +272,9 @@ const topicPriority: TopicKey[] = [
   "work_stress", "low_mood", "anxiety", "stress",
 ];
 
-function findTopic(text: string): TopicSpec | undefined {
+function findTopic(message: string): TopicSpec | undefined {
+  // "It didn't work" is about the advice, not about a job.
+  const text = message.replace(/\b(?:didn['’]t|doesn['’]t|did not|does not|not)\s+work(?:ing)?\b/gi, "");
   return TOPICS.filter((topic) => topic.match.test(text))
     .sort((a, b) => topicPriority.indexOf(a.key) - topicPriority.indexOf(b.key))[0];
 }

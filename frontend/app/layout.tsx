@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 
@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description:
     "A research-grade Deep Learning mental health text classification assistant.",
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
 
 export default function RootLayout({
   children,

@@ -117,7 +117,20 @@ export async function getBrowserModelStatus(): Promise<ModelStatus> {
   }
 }
 
+const safetyReminder = {
+  id: "\n\nKamu tadi bilang keadaannya sangat berat. Kalau kamu merasa tidak aman, hubungi 119 lalu pilih ekstensi 8, atau minta orang yang kamu percaya menemanimu sekarang.",
+  en: "\n\nYou told me earlier that things feel very heavy. If you feel unsafe, call 119 ext. 8 in Indonesia, see findahelpline.com elsewhere, or ask someone you trust to stay with you now.",
+};
+
+/** After crisis wording, later replies in the same conversation keep the support contacts. */
 export async function sendBrowserMessage(message: string, lastResponse?: string, history: ChatTurn[] = []): Promise<ChatResponse> {
+  const result = await answerMessage(message, lastResponse, history);
+  const crisisBefore = history.some(turn => turn.role === "user" && needsCrisisSupport(turn.content));
+  if (!crisisBefore || result.is_high_risk) return result;
+  return { ...result, response: result.response + (languageMarkers.test(message) ? safetyReminder.id : safetyReminder.en) };
+}
+
+async function answerMessage(message: string, lastResponse?: string, history: ChatTurn[] = []): Promise<ChatResponse> {
   if (!message.trim() || message.length > 4000) throw new Error("Enter 1–4000 characters.");
   // The crisis check runs first so no other rule can replace a support reply.
   if (needsCrisisSupport(message)) return {

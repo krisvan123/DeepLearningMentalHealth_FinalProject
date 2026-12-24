@@ -4,10 +4,10 @@ import spec from "@/lib/model-spec.json";
 
 export default function ResearchPage() {
   return <main className="min-h-[100dvh] bg-white text-mono-900">
-    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-9">
-      <nav className="flex justify-between text-sm"><Link href="/">← Back to MindCare</Link><Link href="/analysis" className="underline">Open model laboratory</Link></nav>
+    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-5 sm:py-12 space-y-7 sm:space-y-9">
+      <nav className="flex justify-between gap-3 text-sm"><Link href="/" className="inline-flex items-center min-h-[44px]">← Back to MindCare</Link><Link href="/analysis" className="inline-flex items-center min-h-[44px] underline underline-offset-4 font-semibold">Model analysis</Link></nav>
       <header className="space-y-3"><p className="text-xs uppercase tracking-widest text-mono-500">Transformer research project</p>
-        <h1 className="text-3xl font-bold">Dataset, Methodology &amp; Evaluation</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold">Dataset, Methodology &amp; Evaluation</h1>
         <p className="text-mono-600">A fine-tuned MiniLM encoder (a compact BERT Transformer) classifies English text into four source-defined categories. The results below belong to the deployed checkpoint; chat guidance uses separate, explicitly identified rules.</p>
       </header>
       <section className="space-y-3"><h2 className="font-bold text-xl">Executed Transformer experiment</h2><ExperimentResults /></section>

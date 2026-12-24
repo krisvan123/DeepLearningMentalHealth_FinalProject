@@ -206,6 +206,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=BASE / "data/mental_health")
     parser.add_argument("--output", type=Path, default=BASE / "models/baselines")
+    parser.add_argument("--suffix", default="", help="Added to the result file name, e.g. -reddit")
     parser.add_argument("--only", choices=("tfidf", "bilstm"), default=None)
     parser.add_argument("--max-length", type=int, default=128, help="Bi-LSTM word tokens, same budget as the Transformer")
     parser.add_argument("--batch-size", type=int, default=64)
@@ -228,7 +229,7 @@ def main():
         if args.only and args.only != name:
             continue
         report = run(splits, provenance, args, args.output)
-        target = results / f"baseline-{'tfidf-lr' if name == 'tfidf' else 'bilstm'}.json"
+        target = results / f"baseline-{'tfidf-lr' if name == 'tfidf' else 'bilstm'}{args.suffix}.json"
         target.write_text(json.dumps(report, indent=2) + "\n")
         model = next(iter(report["models"].values()))
         print(json.dumps({"saved": str(target.relative_to(BASE)), "val_macro_f1": model["validation"]["macro_f1"],

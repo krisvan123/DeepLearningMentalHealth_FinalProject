@@ -8,6 +8,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Phones held sideways: very little height.
+        short: { raw: "(max-height: 500px)" },
+      },
       colors: {
         background: "#FFFFFF",
         foreground: "#111111",

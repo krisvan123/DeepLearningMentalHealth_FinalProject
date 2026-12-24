@@ -8,6 +8,7 @@ import { APP_NAME, APP_SUBTITLE } from "@/lib/config";
 import { StatusIndicator } from "@/components/UI/StatusIndicator";
 import { Sidebar } from "@/components/Sidebar/Sidebar";
 import { ChatWindow } from "@/components/Chat/ChatWindow";
+import type { DemoScenario } from "@/lib/demo-scenarios";
 import { ChatInput } from "@/components/Chat/ChatInput";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
   // A new conversation invalidates any previous asynchronous response.
   const conversationGeneration = useRef(0);
   const pendingRequest = useRef(false);
+  const [scenarioId, setScenarioId] = useState<string | null>(null);
 
   // Fetch model health and configuration status on load and periodically
   useEffect(() => {
@@ -139,6 +141,13 @@ export default function Home() {
     pendingRequest.current = false;
     setIsLoading(false);
     setMessages([]);
+    setScenarioId(null);
+  };
+
+  const handleStartScenario = (scenario: DemoScenario) => {
+    if (pendingRequest.current) return;
+    setScenarioId(scenario.id);
+    void handleSendMessage(scenario.messages[0]);
   };
 
   const currentStatus = modelStatus === null
@@ -164,20 +173,20 @@ export default function Home() {
       {/* Main Chat Interface */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full lg:pl-[300px] overflow-hidden">
         {/* Header */}
-        <header className="flex items-center justify-between px-5 sm:px-8 py-3.5 border-b border-mono-200 bg-white/95 backdrop-blur-sm z-10 shrink-0">
-          <div className="flex items-center gap-3">
+        <header className="flex items-center justify-between gap-3 px-3 sm:px-8 py-2 sm:py-3 short:py-1.5 border-b border-mono-200 bg-white/95 backdrop-blur-sm z-10 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="p-1.5 rounded-lg text-mono-700 hover:text-black hover:bg-mono-100 lg:hidden"
+              className="w-11 h-11 shrink-0 flex items-center justify-center rounded-lg text-mono-700 hover:text-black hover:bg-mono-100 lg:hidden"
               aria-label="Open sidebar menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div>
+            <div className="min-w-0">
               <h1 className="text-sm sm:text-base font-bold tracking-widest text-black uppercase">
                 {APP_NAME}
               </h1>
-              <p className="text-[11px] text-mono-500 font-normal">
+              <p className="text-[11px] sm:text-xs text-mono-500 font-normal truncate">
                 {APP_SUBTITLE}
               </p>
             </div>
@@ -190,13 +199,17 @@ export default function Home() {
         <main className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden w-full relative">
           <ChatWindow
             messages={messages}
+            isLoading={isLoading}
+            scenarioId={scenarioId}
+            onStartScenario={handleStartScenario}
             onSelectPrompt={handleSendMessage}
+            onNewConversation={handleNewConversation}
             developerMode={developerMode}
           />
 
           {/* Sticky Bottom Input Area */}
           <div className="border-t border-mono-200 bg-white/95 backdrop-blur-sm z-10 shrink-0 max-h-[40dvh] overflow-y-auto">
-            <div className="max-w-[850px] w-full mx-auto px-4 sm:px-8 py-3.5 sm:py-4">
+            <div className="max-w-[850px] w-full mx-auto px-3 sm:px-8 pt-3 sm:pt-4 short:pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] short:pb-[max(0.5rem,env(safe-area-inset-bottom))]">
               <ChatInput
                 onSendMessage={handleSendMessage}
                 isLoading={isLoading}

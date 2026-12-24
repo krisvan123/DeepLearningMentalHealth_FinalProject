@@ -24,10 +24,10 @@ type Evidence = {
 function Row({title,model}:{title:string;model:ModelResult}) {
   return <div className="border border-mono-200 rounded-xl p-4 space-y-2">
     <h3 className="font-semibold">{title}</h3>
-    <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+    <dl className="grid grid-cols-3 gap-2 sm:gap-3 text-sm">
       <div><dt className="text-xs text-mono-500">Parameters</dt><dd>{model.parameters.toLocaleString()}</dd></div>
-      <div><dt className="text-xs text-mono-500">Held-out accuracy</dt><dd>{(model.holdout.accuracy*100).toFixed(2)}%</dd></div>
-      <div><dt className="text-xs text-mono-500">Held-out macro-F1</dt><dd>{model.holdout.macro_f1.toFixed(3)}</dd></div>
+      <div><dt className="text-xs text-mono-500">Test accuracy</dt><dd>{(model.holdout.accuracy*100).toFixed(2)}%</dd></div>
+      <div><dt className="text-xs text-mono-500">Test macro-F1</dt><dd>{model.holdout.macro_f1.toFixed(3)}</dd></div>
     </dl>
   </div>;
 }
@@ -86,17 +86,17 @@ export function ExperimentResults(){
   ];
   return <div className="space-y-4">
     <p className="text-xs text-mono-600">Actual experiment file generated {new Date(evidence.generated_at).toLocaleDateString()}; train/validation/test: {evidence.samples.train}/{evidence.samples.validation}/{evidence.samples.test}. These results are research classification metrics, never a clinical validation.</p>
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div className="grid grid-cols-1 gap-3">
       {models.map(([name,model])=><Row key={name} title={name} model={model}/>)}
     </div>
     {models.map(([name,model])=>(
       <div key={name} className="overflow-x-auto border border-mono-200 p-3 sm:p-5 rounded-xl space-y-3">
         <h3 className="text-sm font-semibold">{name} — held-out confusion matrix</h3>
-        <table className="border-collapse text-[10px] sm:text-xs w-full min-w-[600px]">
+        <table className="border-collapse text-[10px] sm:text-xs w-full sm:min-w-[560px]">
           <caption className="text-xs text-mono-500 pb-2 text-left">Rows: actual class; columns: predicted class; cell values are counts.</caption>
-          <thead><tr><th className="p-1">Actual / Pred</th>{evidence.class_labels.map(label=><th key={label} className="p-1 font-medium">{label}</th>)}</tr></thead>
+          <thead><tr><th className="p-1">Actual / Pred</th>{evidence.class_labels.map(label=><th key={label} className="px-0.5 py-1.5 sm:p-1 font-medium">{label}</th>)}</tr></thead>
           <tbody>{evidence.class_labels.map((actual,i)=>(
-            <tr key={actual}><th className="text-left p-1 font-medium">{actual}</th>
+            <tr key={actual}><th className="text-left px-0.5 py-1.5 sm:p-1 font-medium">{actual}</th>
               {evidence.class_labels.map((label,j)=>{
                 const v=Number(model.holdout.confusion_matrix[i]?.[j]??0);
                 return <td key={label} className="text-center p-1 tabular-nums" style={{backgroundColor:i===j?"#e5e5e5":"#fafafa"}}>{v}</td>;
@@ -107,7 +107,7 @@ export function ExperimentResults(){
         {model.holdout.per_class && (
           <div className="overflow-x-auto space-y-2">
             <h4 className="text-sm font-semibold">Per-class held-out metrics</h4>
-            <table className="w-full min-w-[540px] text-xs">
+            <table className="w-full sm:min-w-[500px] text-xs">
               <thead><tr><th className="text-left p-1">Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead>
               <tbody>{evidence.class_labels.map(label=>{
                 const m=model.holdout.per_class?.[label];

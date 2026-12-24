@@ -41,10 +41,10 @@ export default function AnalysisPage() {
   }
   return (
     <main className="min-h-[100dvh] bg-white text-mono-900">
-      <div className="mx-auto max-w-5xl px-4 sm:px-8 py-8 sm:py-12 space-y-9">
+      <div className="mx-auto max-w-5xl px-4 sm:px-8 py-5 sm:py-12 space-y-7 sm:space-y-9">
         <nav className="flex items-center justify-between gap-3 text-sm" aria-label="Research navigation">
-          <Link href="/" className="inline-flex items-center gap-2 text-mono-600 hover:text-black"><ArrowLeft className="w-4 h-4" /> Back to MindCare</Link>
-          <Link href="/research" className="underline underline-offset-4 font-semibold">Dataset &amp; results</Link>
+          <Link href="/" className="inline-flex items-center gap-2 min-h-[44px] text-mono-600 hover:text-black"><ArrowLeft className="w-4 h-4" /> Back to MindCare</Link>
+          <Link href="/research" className="inline-flex items-center min-h-[44px] underline underline-offset-4 font-semibold">Dataset &amp; results</Link>
         </nav>
         <header className="space-y-3 max-w-3xl">
           <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-mono-500"><Activity className="w-4 h-4" /> Deep Learning Laboratory</div>
@@ -54,13 +54,13 @@ export default function AnalysisPage() {
         <form onSubmit={analyze} className="rounded-2xl border border-mono-200 shadow-sm p-4 sm:p-6 space-y-4">
           <label htmlFor="analysis-input" className="block font-semibold text-sm">Text to classify (research only)</label>
           <textarea id="analysis-input" value={input} onChange={event => {setInput(event.target.value);setResult(null);}} maxLength={4000} rows={4}
-            placeholder="Write a sample sentence…" className="w-full rounded-xl border border-mono-300 px-4 py-3 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-mono-700" />
+            placeholder="Write a sample sentence…" className="w-full rounded-xl border border-mono-300 px-4 py-3 text-base lg:text-sm resize-y focus:outline-none focus:ring-2 focus:ring-mono-700" />
           <div className="flex gap-2 flex-wrap" aria-label="Test sample sentences">
             {examples.map((example,index)=><button type="button" key={index} onClick={()=>{setInput(example);setResult(null);}}
-              className="rounded-full border border-mono-200 bg-mono-50 text-mono-600 px-3 py-1.5 text-xs hover:border-mono-500">Example {index+1}</button>)}
+              className="rounded-full border border-mono-200 bg-mono-50 text-mono-700 px-4 min-h-[44px] text-sm hover:border-mono-500">Example {index+1}</button>)}
           </div>
           <button type="submit" disabled={!input.trim()||loading}
-            className="inline-flex items-center gap-2 rounded-xl bg-mono-900 text-white px-5 py-2.5 text-sm font-semibold disabled:opacity-40">
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-mono-900 text-white px-5 py-2.5 text-sm font-semibold disabled:opacity-40">
             {loading?<Loader2 className="w-4 h-4 animate-spin"/>:<Play className="w-4 h-4"/>}
             {loading?"Running on-device inference…":"Run Transformer"}
           </button>
@@ -76,7 +76,7 @@ export default function AnalysisPage() {
                   <h2 className="font-semibold text-2xl">{result.predictedClass}</h2>
                   <p className="text-sm text-mono-600">Highest score: {(result.topScore*100).toFixed(1)}% {result.belowThreshold?"(too low to be sure)":""}</p>
                 </div>
-                <span className="text-xs rounded-full border border-mono-200 p-2">{result.latencyMs.toFixed(0)} ms inference</span>
+                <span className="text-xs rounded-full border border-mono-200 px-3 py-1.5">{result.latencyMs.toFixed(0)} ms inference</span>
               </div>
               <div className="rounded-xl bg-mono-50 border border-mono-200 p-4 space-y-3 text-sm leading-relaxed">
                 <h3 className="font-semibold">What does this mean?</h3>

@@ -39,7 +39,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar Panel */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-[300px] bg-mono-50 border-r border-mono-200 p-6 flex flex-col justify-between transform transition-transform duration-200 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-[300px] max-w-[86vw] bg-mono-50 border-r border-mono-200 p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] short:p-4 flex flex-col justify-between transform transition-transform duration-200 ease-in-out lg:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -56,7 +56,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <button
               onClick={onClose}
-              className="p-1 rounded-md text-mono-600 hover:text-black hover:bg-mono-200 lg:hidden"
+              className="w-11 h-11 -mr-1 flex items-center justify-center rounded-md text-mono-600 hover:text-black hover:bg-mono-200 lg:hidden"
               aria-label="Close sidebar"
             >
               <X className="w-5 h-5" />
@@ -72,7 +72,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onNewConversation();
                 onClose();
               }}
-              className="gap-2 shadow-sm"
+              className="gap-2 shadow-sm min-h-[44px]"
             >
               <Plus className="w-4 h-4" />
               <span>New conversation</span>
@@ -81,8 +81,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           {/* Academic pages: separate raw model predictions from chat rules. */}
           <nav aria-label="Project research pages" className="space-y-2">
-            <Link href="/analysis" onClick={onClose} className="flex gap-2 items-center rounded-lg border border-mono-200 bg-white px-3 py-2.5 text-sm font-medium hover:border-black"><BarChart3 className="w-4 h-4"/> Model Analysis</Link>
-            <Link href="/research" onClick={onClose} className="flex gap-2 items-center rounded-lg border border-mono-200 bg-white px-3 py-2.5 text-sm font-medium hover:border-black"><Database className="w-4 h-4"/> Dataset &amp; Results</Link>
+            <Link href="/analysis" onClick={onClose} className="flex gap-2 items-center rounded-lg border border-mono-200 bg-white px-3 min-h-[44px] text-sm font-medium hover:border-black"><BarChart3 className="w-4 h-4"/> Model Analysis</Link>
+            <Link href="/research" onClick={onClose} className="flex gap-2 items-center rounded-lg border border-mono-200 bg-white px-3 min-h-[44px] text-sm font-medium hover:border-black"><Database className="w-4 h-4"/> Dataset &amp; Results</Link>
           </nav>
 
           <SupportResources />
@@ -136,7 +136,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Footer info */}
-        <div className="pt-4 border-t border-mono-200 text-[11px] text-mono-400 text-center">
+        <div className="short:hidden pt-4 border-t border-mono-200 text-[11px] text-mono-400 text-center">
           Academic Deep Learning Prototype
         </div>
       </aside>
