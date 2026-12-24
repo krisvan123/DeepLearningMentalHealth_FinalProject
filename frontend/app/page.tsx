@@ -31,7 +31,7 @@ export default function Home() {
           status: "unavailable",
           model_ready: false,
           model_error: "Browser model could not load",
-          architecture: "BERT Transformer",
+          architecture: "MiniLM (BERT Transformer)",
           task: "Multi-class Classification",
           num_classes: 4,
           classes: [],

@@ -85,6 +85,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <Link href="/research" onClick={onClose} className="flex gap-2 items-center rounded-lg border border-mono-200 bg-white px-3 py-2.5 text-sm font-medium hover:border-black"><Database className="w-4 h-4"/> Dataset &amp; Results</Link>
           </nav>
 
+          <SupportResources />
+
           {/* About Section */}
           <div className="space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-mono-600 uppercase tracking-wider">
@@ -126,8 +128,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               Show research category scores and inference details. Scores are not a diagnosis.
             </p>
           </div>
-
-          <SupportResources />
 
           {/* Safety Notice */}
           <div className="pt-2">

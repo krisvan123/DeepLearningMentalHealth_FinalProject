@@ -3,7 +3,7 @@
  * How often the independent crisis rule and/or a confident Suicidal prediction
  * would show support resources, per true test label. Reads model predictions
  * from research/analysis/<run>.json (python -m scripts.analyze_model).
- * Usage: node scripts/safety-coverage.cjs ../research/analysis/e3_lr1e-4.json
+ * Usage: node scripts/safety-coverage.cjs ../research/analysis/e7_minilm.json
  */
 const fs = require("node:fs");
 const path = require("node:path");

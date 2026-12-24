@@ -7,8 +7,8 @@ const fs = require('node:fs');
   env.allowRemoteModels = false;
   env.localModelPath = path.resolve(__dirname, '../public/models') + '/';
   const spec = JSON.parse(fs.readFileSync(path.resolve(__dirname,'../lib/model-spec.json'),'utf8'));
-  const tokenizer = await AutoTokenizer.from_pretrained('mindcare-transformer');
-  const model = await AutoModelForSequenceClassification.from_pretrained('mindcare-transformer',{dtype:'fp32',device:'cpu'});
+  const tokenizer = await AutoTokenizer.from_pretrained('mindcare-minilm');
+  const model = await AutoModelForSequenceClassification.from_pretrained('mindcare-minilm',{dtype:'q8',device:'cpu'});
   try {
     for (const text of ['Hello.', 'I feel anxious about tomorrow.', 'Today was a quiet day. '.repeat(60)]) {
       const inputs = tokenizer(text,{truncation:true,max_length:spec.max_length});

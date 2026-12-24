@@ -19,19 +19,19 @@
   "attribution": "Mukherjee, P. (2025). Mental Health Text Classification Dataset (4-Class), published as ourafla on Hugging Face. Cite original sources below as requested by its dataset card.",
   "upstream_sources": [
     {
-      "title": "Suicide and Depression Detection \u2014 Nikhileswar Komati",
+      "title": "Suicide and Depression Detection — Nikhileswar Komati",
       "url": "https://www.kaggle.com/datasets/nikhileswarkomati/suicide-watch"
     },
     {
-      "title": "Sentiment Analysis for Mental Health \u2014 Suchintika Sarkar",
+      "title": "Sentiment Analysis for Mental Health — Suchintika Sarkar",
       "url": "https://www.kaggle.com/datasets/suchintikasarkar/sentiment-analysis-for-mental-health"
     },
     {
-      "title": "Detection and Classification of Mental Illnesses on Social Media using RoBERTa \u2014 Murarka et al.",
+      "title": "Detection and Classification of Mental Illnesses on Social Media using RoBERTa — Murarka et al.",
       "url": "https://github.com/amurark/mental-health-detection"
     }
   ],
-  "preparation": "Pinned CSV downloads; normalized exact deduplication; conflicts removed from all splits; published test reserved; matching training texts removed; 15% of remaining training pool stratified into validation. Raw posts stay in ignored data/.",
+  "preparation": "Pinned CSV downloads; normalized exact deduplication; conflicts removed from all splits; published test reserved; matching training texts removed; 15% of remaining training pool stratified into validation. Raw posts stay in ignored data/. Then 6,000 new posts per class (Normal, Depression, Suicidal) from the supplement are added to train/validation (85/15); posts found in any split, with two labels, or sharing twelve consecutive words with a test or validation text are skipped.",
   "observed_source_rows": {
     "train": 49612,
     "test": 992
@@ -41,5 +41,49 @@
     "Source-defined nonclinical labels; no author IDs to verify grouped splits.",
     "Exact deduplication does not eliminate near-duplicate or source-domain bias.",
     "English only; no claim of Indonesian classification performance."
-  ]
+  ],
+  "supplement": {
+    "dataset": "joshyii/suicide_depression_detection",
+    "revision": "7f52ca0cf88c72add8021661f21e062e0897767a",
+    "url": "https://huggingface.co/datasets/joshyii/suicide_depression_detection/resolve/7f52ca0cf88c72add8021661f21e062e0897767a/SuicideAndDepression_Detection.csv",
+    "sha256": "e6f5354e23f26a6e78ac5f9e48513f15399626c420829703358761a7b96d9a36",
+    "label_map": {
+      "teenagers": "Normal",
+      "depression": "Depression",
+      "SuicideWatch": "Suicidal"
+    },
+    "per_class": 6000,
+    "skipped": {
+      "already_in_dataset": 256,
+      "conflicting": 5,
+      "shares_text_with_test_or_validation": 101
+    },
+    "license": "None declared by the copy; used locally for coursework training only, posts are not redistributed",
+    "reason": "See research/analysis/source_mixture.json"
+  },
+  "samples": {
+    "train": 56456,
+    "validation": 9963,
+    "test": 992
+  },
+  "per_class": {
+    "train": {
+      "Depression": 17218,
+      "Normal": 20307,
+      "Suicidal": 14408,
+      "Anxiety": 4523
+    },
+    "validation": {
+      "Suicidal": 2543,
+      "Normal": 3584,
+      "Depression": 3038,
+      "Anxiety": 798
+    },
+    "test": {
+      "Normal": 248,
+      "Suicidal": 248,
+      "Anxiety": 248,
+      "Depression": 248
+    }
+  }
 }

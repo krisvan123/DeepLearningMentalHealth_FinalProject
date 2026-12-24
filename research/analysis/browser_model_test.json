@@ -1,0 +1,52 @@
+{
+  "split": "test",
+  "split_sha256": "08caae55bb9695d6ad5ec402bb8ec40cdb618f2207b5e7e98dd2e704cb252723",
+  "examples": 992,
+  "models": {
+    "mindcare-minilm": {
+      "file": "model_quantized.onnx",
+      "sha256": "4765cc50713504e52cd70aaef18e4c070b6ea9f71d8f3941cd8d4c5a31e86f11",
+      "max_length": 256,
+      "accuracy": 0.8195564516129032,
+      "macro_f1": 0.8200092367145395,
+      "per_class_f1": {
+        "Anxiety": 0.8398268398268398,
+        "Depression": 0.7294117647058823,
+        "Normal": 0.8659003831417624,
+        "Suicidal": 0.8448979591836735
+      },
+      "per_class_recall": {
+        "Anxiety": 0.782258064516129,
+        "Depression": 0.75,
+        "Normal": 0.9112903225806451,
+        "Suicidal": 0.8346774193548387
+      },
+      "confusion_matrix": [
+        [
+          194,
+          31,
+          18,
+          5
+        ],
+        [
+          15,
+          186,
+          23,
+          24
+        ],
+        [
+          4,
+          12,
+          226,
+          6
+        ],
+        [
+          1,
+          33,
+          7,
+          207
+        ]
+      ]
+    }
+  }
+}

@@ -6,7 +6,7 @@ import { needsCrisisSupport } from "./safety";
 import type { PreTrainedModel, PreTrainedTokenizer } from "@huggingface/transformers";
 import spec from "./model-spec.json";
 
-type RuntimeConfig = { classes: string[]; threshold: number; max_length: number; language: string;
+type RuntimeConfig = { classes: string[]; threshold: number; temperature: number; max_length: number; language: string;
   responses: Record<string, string[]>; checkpoint_sha256: string };
 type Runtime = { model: PreTrainedModel; tokenizer: PreTrainedTokenizer; config: RuntimeConfig };
 let cachedRuntime: Promise<Runtime> | null = null;
@@ -20,14 +20,14 @@ async function loadRuntime(): Promise<Runtime> {
       env.localModelPath = "/models/";
       env.backends.onnx.wasm!.wasmPaths = "/onnx/";
       env.backends.onnx.wasm!.numThreads = 1;
-      const response = await fetch("/models/mindcare-transformer/runtime.json", { cache: "no-cache" });
+      const response = await fetch("/models/mindcare-minilm/runtime.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("Trained Transformer assets are unavailable.");
       const config = await response.json() as RuntimeConfig;
       if (JSON.stringify(config.classes) !== JSON.stringify(spec.classes) ||
           config.checkpoint_sha256 !== spec.checkpoint_sha256 || config.max_length !== spec.max_length ||
-          config.threshold !== spec.threshold) throw new Error("Model assets do not match this release. Reload the page.");
-      const tokenizer = await AutoTokenizer.from_pretrained("mindcare-transformer");
-      const model = await AutoModelForSequenceClassification.from_pretrained("mindcare-transformer", { dtype: "fp32", device: "wasm" });
+          config.threshold !== spec.threshold || config.temperature !== spec.temperature) throw new Error("Model assets do not match this release. Reload the page.");
+      const tokenizer = await AutoTokenizer.from_pretrained("mindcare-minilm");
+      const model = await AutoModelForSequenceClassification.from_pretrained("mindcare-minilm", { dtype: "q8", device: "wasm" });
       const labels = (model.config as unknown as { id2label: Record<string, string> }).id2label;
       if (config.classes.some((label, i) => labels?.[i] !== label)) {
         await model.dispose();
@@ -161,7 +161,8 @@ export async function analyzeTextWithModel(text: string): Promise<ResearchPredic
   const started = performance.now();
   const inputs = tokenizer(text.trim(), { truncation: true, max_length: config.max_length });
   const output = await model(inputs);
-  const logits = Array.from(output.logits.data as Float32Array);
+  // Dividing by the calibrated temperature changes the confidence, never the ranking.
+  const logits = Array.from(output.logits.data as Float32Array, value => value / config.temperature);
   if (logits.length !== config.classes.length || logits.some(value => !Number.isFinite(value))) {
     throw new Error("Invalid Transformer output.");
   }

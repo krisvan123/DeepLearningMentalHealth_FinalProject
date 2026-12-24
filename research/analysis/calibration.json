@@ -1,0 +1,77 @@
+{
+  "model": "mindcare-minilm (8-bit file used by the website)",
+  "split": "validation",
+  "temperature": 1.3285299297216386,
+  "fit_examples": 4981,
+  "check_examples": 4982,
+  "check_before": {
+    "loss": 0.4131677746772766,
+    "calibration_error": 0.05369526542654384
+  },
+  "check_after": {
+    "loss": 0.39548665285110474,
+    "calibration_error": 0.021878048053758307
+  },
+  "thresholds_after": [
+    {
+      "threshold": 0.4,
+      "share_answered": 0.9965877157767965,
+      "accuracy_on_answered": 0.8364551863041289
+    },
+    {
+      "threshold": 0.45,
+      "share_answered": 0.9913689281413087,
+      "accuracy_on_answered": 0.8386313018829723
+    },
+    {
+      "threshold": 0.5,
+      "share_answered": 0.974307507025291,
+      "accuracy_on_answered": 0.8475484136794397
+    },
+    {
+      "threshold": 0.55,
+      "share_answered": 0.9351665997591329,
+      "accuracy_on_answered": 0.8628461043142305
+    },
+    {
+      "threshold": 0.6,
+      "share_answered": 0.8906061822561221,
+      "accuracy_on_answered": 0.8796484110885734
+    },
+    {
+      "threshold": 0.65,
+      "share_answered": 0.8504616619831393,
+      "accuracy_on_answered": 0.8933207458107151
+    },
+    {
+      "threshold": 0.7,
+      "share_answered": 0.8016860698514653,
+      "accuracy_on_answered": 0.9068602904356535
+    },
+    {
+      "threshold": 0.75,
+      "share_answered": 0.7396627860297069,
+      "accuracy_on_answered": 0.9229308005427408
+    },
+    {
+      "threshold": 0.8,
+      "share_answered": 0.6786431152147732,
+      "accuracy_on_answered": 0.9384797397219757
+    },
+    {
+      "threshold": 0.85,
+      "share_answered": 0.6053793657165797,
+      "accuracy_on_answered": 0.9555702917771883
+    },
+    {
+      "threshold": 0.9,
+      "share_answered": 0.525692492974709,
+      "accuracy_on_answered": 0.9690721649484536
+    }
+  ],
+  "stored": {
+    "temperature": 1.3285,
+    "threshold": 0.55
+  },
+  "threshold_rule": "lowest threshold (steps of 0.05) with at least 85% accuracy on answered validation texts"
+}

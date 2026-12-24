@@ -24,7 +24,7 @@ class PipelineTests(unittest.TestCase):
         tokenizer, error=load_tokenizer()
         self.assertIsNone(error)
         inputs=tokenizer.prepare_input('A long input. '*300)
-        self.assertEqual(inputs['input_ids'].shape,(1,128))
+        self.assertEqual(inputs['input_ids'].shape,(1,ModelConfig().max_sequence_length))
         self.assertEqual(inputs['input_ids'][0,0].item(),tokenizer.tokenizer.cls_token_id)
         self.assertEqual(inputs['input_ids'][0,-1].item(),tokenizer.tokenizer.sep_token_id)
     def test_missing_checkpoint_does_not_download_or_fallback(self):

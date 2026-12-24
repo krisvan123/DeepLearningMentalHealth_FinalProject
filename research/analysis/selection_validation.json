@@ -1,0 +1,97 @@
+{
+  "split": "validation",
+  "split_sha256": "8250f23a8afea5ac82cd7ac9bdf2091ba88b7a635171d185487b34a94fc4c73a",
+  "examples": 9963,
+  "models": {
+    "E3 BERT-Tiny": {
+      "file": "model.safetensors",
+      "sha256": "c56e80b198224c9a926cef44f2273f2f77ba27a0e069157c261d7d1bfc4af9b6",
+      "max_length": 128,
+      "accuracy": 0.7678410117434508,
+      "macro_f1": 0.7511869781955658,
+      "per_class_f1": {
+        "Anxiety": 0.7343834872351983,
+        "Depression": 0.664638511095204,
+        "Normal": 0.9102046498677433,
+        "Suicidal": 0.6955212645841174
+      },
+      "per_class_recall": {
+        "Anxiety": 0.8471177944862155,
+        "Depression": 0.6112574061882817,
+        "Normal": 0.912109375,
+        "Suicidal": 0.7267007471490365
+      },
+      "confusion_matrix": [
+        [
+          676,
+          72,
+          38,
+          12
+        ],
+        [
+          185,
+          1857,
+          162,
+          834
+        ],
+        [
+          112,
+          126,
+          3269,
+          77
+        ],
+        [
+          70,
+          495,
+          130,
+          1848
+        ]
+      ]
+    },
+    "E7 MiniLM": {
+      "file": "model.safetensors",
+      "sha256": "f5859456b790788eaf96e3bea21ba9b71ed906a5196a5bba18c28c2d9b9cf792",
+      "max_length": 256,
+      "accuracy": 0.8382013449764127,
+      "macro_f1": 0.8330955184205442,
+      "per_class_f1": {
+        "Anxiety": 0.8508217446270544,
+        "Depression": 0.7630914295335915,
+        "Normal": 0.9487719298245614,
+        "Suicidal": 0.7696969696969697
+      },
+      "per_class_recall": {
+        "Anxiety": 0.843358395989975,
+        "Depression": 0.7458854509545754,
+        "Normal": 0.9430803571428571,
+        "Suicidal": 0.7990562327959103
+      },
+      "confusion_matrix": [
+        [
+          673,
+          91,
+          25,
+          9
+        ],
+        [
+          62,
+          2266,
+          76,
+          634
+        ],
+        [
+          42,
+          100,
+          3380,
+          62
+        ],
+        [
+          7,
+          444,
+          60,
+          2032
+        ]
+      ]
+    }
+  }
+}

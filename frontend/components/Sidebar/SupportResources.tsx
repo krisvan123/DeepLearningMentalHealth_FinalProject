@@ -3,12 +3,17 @@ import { BookOpen, ExternalLink } from "lucide-react";
 
 /** Official resources. Advice is not a substitute for personalized care. */
 export const SupportResources: React.FC = () => (
-  <details className="rounded-lg border border-mono-200 bg-white p-3 group">
+  <details open className="rounded-lg border border-mono-200 bg-white p-3 group">
     <summary className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-mono-900">
       <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-      Practical help &amp; trusted resources
+      Need help? Contacts &amp; resources
     </summary>
     <div className="mt-3 space-y-3 text-[11px] leading-relaxed text-mono-700">
+      <p>
+        <strong>Indonesia:</strong> call <a href="tel:119" className="font-bold underline underline-offset-2">119</a>, then choose extension <strong>8</strong>.{" "}
+        <strong>Other countries:</strong>{" "}
+        <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">findahelpline.com</a>
+      </p>
       <p>
         If difficult feelings persist, affect school or daily life, or you want
         help finding support, consider someone you trust, a counselor, a psychologist,

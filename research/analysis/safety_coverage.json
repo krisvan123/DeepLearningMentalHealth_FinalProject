@@ -1,20 +1,20 @@
 {
-  "analysis": "e3_lr1e-4.json",
+  "analysis": "e7_minilm.json",
   "threshold": 0.55,
   "per_true_label": {
     "Normal": {
       "n": 248,
       "rule": 4,
       "confident_suicidal": 5,
-      "either": 9,
-      "rule_only": 4
+      "either": 7,
+      "rule_only": 2
     },
     "Suicidal": {
       "n": 248,
       "rule": 143,
-      "confident_suicidal": 168,
-      "either": 204,
-      "rule_only": 36
+      "confident_suicidal": 196,
+      "either": 214,
+      "rule_only": 18
     },
     "Anxiety": {
       "n": 248,
@@ -26,9 +26,9 @@
     "Depression": {
       "n": 248,
       "rule": 57,
-      "confident_suicidal": 22,
-      "either": 67,
-      "rule_only": 45
+      "confident_suicidal": 19,
+      "either": 65,
+      "rule_only": 46
     }
   }
 }

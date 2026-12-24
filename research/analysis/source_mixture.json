@@ -1,0 +1,142 @@
+{
+  "before_supplement": {
+    "train": {
+      "Anxiety": {
+        "texts": 4523,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Depression": {
+        "texts": 12118,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Normal": {
+        "texts": 15207,
+        "from_reddit_collection": 1847,
+        "share": 0.12145722364700468
+      },
+      "Suicidal": {
+        "texts": 9308,
+        "from_reddit_collection": 1807,
+        "share": 0.1941340782122905
+      }
+    },
+    "validation": {
+      "Anxiety": {
+        "texts": 798,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Depression": {
+        "texts": 2138,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Normal": {
+        "texts": 2684,
+        "from_reddit_collection": 313,
+        "share": 0.11661698956780923
+      },
+      "Suicidal": {
+        "texts": 1643,
+        "from_reddit_collection": 349,
+        "share": 0.21241631162507607
+      }
+    },
+    "test": {
+      "Anxiety": {
+        "texts": 248,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Depression": {
+        "texts": 248,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Normal": {
+        "texts": 248,
+        "from_reddit_collection": 248,
+        "share": 1.0
+      },
+      "Suicidal": {
+        "texts": 248,
+        "from_reddit_collection": 248,
+        "share": 1.0
+      }
+    }
+  },
+  "after_supplement": {
+    "train": {
+      "Anxiety": {
+        "texts": 4523,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Depression": {
+        "texts": 17218,
+        "from_reddit_collection": 5100,
+        "share": 0.29620164943663607
+      },
+      "Normal": {
+        "texts": 20307,
+        "from_reddit_collection": 6947,
+        "share": 0.34209878367065544
+      },
+      "Suicidal": {
+        "texts": 14408,
+        "from_reddit_collection": 6907,
+        "share": 0.47938645197112717
+      }
+    },
+    "validation": {
+      "Anxiety": {
+        "texts": 798,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Depression": {
+        "texts": 3038,
+        "from_reddit_collection": 900,
+        "share": 0.29624753127057274
+      },
+      "Normal": {
+        "texts": 3584,
+        "from_reddit_collection": 1213,
+        "share": 0.3384486607142857
+      },
+      "Suicidal": {
+        "texts": 2543,
+        "from_reddit_collection": 1249,
+        "share": 0.4911521824616595
+      }
+    },
+    "test": {
+      "Anxiety": {
+        "texts": 248,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Depression": {
+        "texts": 248,
+        "from_reddit_collection": 0,
+        "share": 0.0
+      },
+      "Normal": {
+        "texts": 248,
+        "from_reddit_collection": 248,
+        "share": 1.0
+      },
+      "Suicidal": {
+        "texts": 248,
+        "from_reddit_collection": 248,
+        "share": 1.0
+      }
+    }
+  },
+  "test_texts_sharing_12_words_with_train": {
+    "count": 2,
+    "share": 0.0020161290322580645
+  }
+}

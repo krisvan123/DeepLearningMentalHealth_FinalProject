@@ -7,9 +7,9 @@ interface ModelStatusProps {
 }
 
 export const ModelStatus: React.FC<ModelStatusProps> = ({ status }) => {
-  const archDisplay = status?.architecture?.includes("BERT Transformer")
-    ? "BERT Transformer"
-    : status?.architecture || "BERT Transformer";
+  const archDisplay = status?.architecture?.includes("MiniLM")
+    ? "MiniLM (BERT Transformer)"
+    : status?.architecture || "MiniLM (BERT Transformer)";
 
   const taskDisplay = status?.task?.includes("Multi-class")
     ? "Multi-class"
@@ -42,7 +42,7 @@ export const ModelStatus: React.FC<ModelStatusProps> = ({ status }) => {
         <span className="font-semibold text-mono-900 text-right">
           {status?.confidence_threshold
             ? `${(status.confidence_threshold * 100).toFixed(0)}%`
-            : "55%"}
+            : "—"}
         </span>
       </div>
     </div>

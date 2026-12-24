@@ -8,7 +8,7 @@ export default function ResearchPage() {
       <nav className="flex justify-between text-sm"><Link href="/">← Back to MindCare</Link><Link href="/analysis" className="underline">Open model laboratory</Link></nav>
       <header className="space-y-3"><p className="text-xs uppercase tracking-widest text-mono-500">Transformer research project</p>
         <h1 className="text-3xl font-bold">Dataset, Methodology &amp; Evaluation</h1>
-        <p className="text-mono-600">A fine-tuned BERT encoder classifies English text into four source-defined categories. The results below belong to the deployed checkpoint; chat guidance uses separate, explicitly identified rules.</p>
+        <p className="text-mono-600">A fine-tuned MiniLM encoder (a compact BERT Transformer) classifies English text into four source-defined categories. The results below belong to the deployed checkpoint; chat guidance uses separate, explicitly identified rules.</p>
       </header>
       <section className="space-y-3"><h2 className="font-bold text-xl">Executed Transformer experiment</h2><ExperimentResults /></section>
       <section className="space-y-3"><h2 className="font-bold text-xl">Dataset source and license</h2>
@@ -18,14 +18,14 @@ export default function ResearchPage() {
       </section>
       <section className="space-y-3"><h2 className="font-bold text-xl">Model and methodology</h2>
         <dl className="grid sm:grid-cols-2 gap-3 text-sm">
-          <Info title="Architecture" value={spec.architecture}/><Info title="Tokenizer" value="Checkpoint-native WordPiece, 128-token maximum"/>
-          <Info title="Training" value="PyTorch + Hugging Face; pretrained encoder fully fine-tuned"/><Info title="Browser inference" value="Same checkpoint exported to ONNX; Transformers.js + WebAssembly"/>
+          <Info title="Architecture" value={spec.architecture}/><Info title="Tokenizer" value={`Checkpoint-native WordPiece, ${spec.max_length}-token maximum`}/>
+          <Info title="Training" value="PyTorch + Hugging Face; pretrained encoder fully fine-tuned"/><Info title="Browser inference" value="Same checkpoint exported to 8-bit ONNX; Transformers.js + WebAssembly"/>
         </dl>
-        <ol className="list-decimal pl-5 space-y-2 text-sm"><li>Verify downloaded files and exclude duplicated or conflicting texts.</li><li>Train only on the training split; select the checkpoint by validation macro-F1.</li><li>Evaluate that checkpoint on the held-out test split and publish actual counts, scores and curves.</li><li>Check numerical parity between PyTorch and ONNX before exporting browser assets.</li></ol>
+        <ol className="list-decimal pl-5 space-y-2 text-sm"><li>Verify downloaded files and exclude duplicated or conflicting texts.</li><li>Train only on the training split; select the checkpoint by validation macro-F1.</li><li>Evaluate that checkpoint on the held-out test split and publish actual counts, scores and curves.</li><li>Check numerical parity between PyTorch and ONNX, then score the smaller 8-bit file that this website loads on the same test split.</li></ol>
       </section>
       <section className="rounded-xl border border-mono-300 bg-mono-50 p-5 space-y-2 text-sm"><h2 className="font-bold">Scope and limitations</h2>
         <p>The classifier reads the current message only, matching its training data. Conversation rules can use history without replacing the newest message in the model input. Indonesian guidance is unscored; Indonesian model performance is not established.</p>
-        <p>The 55% abstention threshold is a provisional rule, not calibrated confidence or a proven out-of-distribution detector. This is not a therapy, diagnosis or crisis assessment service.</p>
+        <p>Scores below {Math.round(spec.threshold*100)}% are shown as uncertain. The scores were calibrated on the validation split only; they are not a proven out-of-distribution detector. This is not a therapy, diagnosis or crisis assessment service.</p>
         <p>The former Bi-LSTM validation score used different labels and data; it cannot be directly compared with this experiment.</p>
       </section>
     </div>

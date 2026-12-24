@@ -82,7 +82,7 @@ export function ExperimentResults(){
     </div>;
   }
   const models:[string,ModelResult][]=[
-    ["Fine-tuned BERT Transformer",evidence.models.Transformer]
+    ["Fine-tuned MiniLM (BERT Transformer)",evidence.models.Transformer]
   ];
   return <div className="space-y-4">
     <p className="text-xs text-mono-600">Actual experiment file generated {new Date(evidence.generated_at).toLocaleDateString()}; train/validation/test: {evidence.samples.train}/{evidence.samples.validation}/{evidence.samples.test}. These results are research classification metrics, never a clinical validation.</p>

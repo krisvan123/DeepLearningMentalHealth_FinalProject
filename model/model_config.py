@@ -6,12 +6,13 @@ from config.config import CLASS_LABELS, CONFIDENCE_THRESHOLD, MAX_SEQUENCE_LENGT
 
 class ModelConfig:
     def __init__(self, model_path=MODEL_PATH):
-        self.architecture = "BERT Transformer"
+        self.architecture = "MiniLM (BERT Transformer)"
         self.framework = "PyTorch / Hugging Face Transformers"
         self.task = "Multi-class Text Classification"
         self.class_labels = list(CLASS_LABELS)
         self.max_sequence_length = MAX_SEQUENCE_LENGTH
         self.confidence_threshold = CONFIDENCE_THRESHOLD
+        self.temperature = 1.0
         self.language = "en"
         path = Path(model_path) / "config.json"
         if path.is_file():
@@ -22,6 +23,7 @@ class ModelConfig:
                 raise ValueError("Checkpoint label order does not match the dataset")
             self.max_sequence_length = int(metadata["mindcare_max_length"])
             self.confidence_threshold = float(metadata["mindcare_threshold"])
+            self.temperature = float(metadata.get("mindcare_temperature", 1.0))
             self.language = metadata["mindcare_language"]
 
     @property

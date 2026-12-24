@@ -6,7 +6,8 @@
     "Suicidal"
   ],
   "threshold": 0.55,
-  "max_length": 128,
+  "temperature": 1.3285,
+  "max_length": 256,
   "language": "en",
   "responses": {
     "Anxiety": [
@@ -38,8 +39,10 @@
       "I noticed your input appears to be about a topic outside of our mental wellness scope. To make our conversation as supportive as possible, I focus on personal reflections, emotional states, and well-being. Please feel free to share what is on your mind emotionally."
     ]
   },
-  "checkpoint_sha256": "c56e80b198224c9a926cef44f2273f2f77ba27a0e069157c261d7d1bfc4af9b6",
-  "onnx_sha256": "e731731775bb538d7cd0551492e14fd54c097eaefcdd7a7c343039772dcc34d4",
-  "parity_max_absolute_error": 1.1920928955078125e-06,
+  "checkpoint_sha256": "f5859456b790788eaf96e3bea21ba9b71ed906a5196a5bba18c28c2d9b9cf792",
+  "onnx_file": "onnx/model_quantized.onnx",
+  "onnx_precision": "int8",
+  "onnx_sha256": "4765cc50713504e52cd70aaef18e4c070b6ea9f71d8f3941cd8d4c5a31e86f11",
+  "parity_max_absolute_error": 2.384185791015625e-06,
   "parity_cases": 4
 }

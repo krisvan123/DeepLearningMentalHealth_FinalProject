@@ -30,7 +30,7 @@ class Predictor:
             logits = self.model(**inputs).logits
             if logits.shape != (1, self.config.num_classes) or not torch.isfinite(logits).all():
                 raise ValueError("Invalid Transformer output dimensions or non-finite logits")
-            probabilities = logits.softmax(dim=-1)[0].cpu().tolist()
+            probabilities = (logits / self.config.temperature).softmax(dim=-1)[0].cpu().tolist()
         winner = max(range(len(probabilities)), key=probabilities.__getitem__)
         return {"predicted_class": self.config.class_labels[winner],
                 "confidence": probabilities[winner],

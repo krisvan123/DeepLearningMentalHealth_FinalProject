@@ -2,7 +2,7 @@
 import json
 import unittest
 from pathlib import Path
-from scripts.prepare_dataset import LABELS, clean_splits, normalized_key, sha256
+from scripts.prepare_dataset import LABELS, add_reddit, clean_splits, letters_key, normalized_key, sha256
 from scripts.publish_experiment import validate_report
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -28,6 +28,22 @@ class DatasetTests(unittest.TestCase):
     def test_missing_class_fails(self):
         train,test=self.examples()
         with self.assertRaises(ValueError): clean_splits([r for r in train if r['label']!=LABELS[0]],test)
+    def test_reddit_supplement_never_repeats_test_or_validation_text(self):
+        train,test=self.examples()
+        splits,_=clean_splits(train,test)
+        long_test=' '.join(f'word{i}' for i in range(20))
+        splits['test'].append({'text':long_test,'label':'Normal'})
+        extra=[{'text':f'new {label} post number {i}','label':label} for label in ('Normal','Depression','Suicidal') for i in range(20)]
+        extra+=[{'text':'Normal   TEST!','label':'Normal'},{'text':'Intro. '+long_test+' and more','label':'Normal'},
+                {'text':'same post','label':'Depression'},{'text':'Same post.','label':'Suicidal'}]
+        result,_=add_reddit(splits,extra,20)
+        self.assertEqual(result['test'],splits['test'])
+        added=[row['text'] for name in ('train','validation') for row in result[name][:] if row not in splits[name]]
+        self.assertEqual(len(added),60)
+        self.assertTrue(all(text.startswith('new ') for text in added))
+        keys=[letters_key(row['text']) for rows in result.values() for row in rows]
+        self.assertEqual(len(keys),len(set(keys)))
+        with self.assertRaises(ValueError): add_reddit(splits,extra,25)
 
 
 class EvidenceTests(unittest.TestCase):
@@ -43,7 +59,7 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaises(ValueError): validate_report(value)
     def test_browser_python_and_dashboard_same_checkpoint(self):
         report=self.report()
-        for path in ['frontend/lib/model-spec.json','frontend/public/models/mindcare-transformer/runtime.json','frontend/public/research/transformer.json']:
+        for path in ['frontend/lib/model-spec.json','frontend/public/models/mindcare-minilm/runtime.json','frontend/public/research/transformer.json']:
             self.assertEqual(json.loads((ROOT/path).read_text())['checkpoint_sha256'],report['checkpoint_sha256'])
     def test_dataset_source_recorded(self):
         manifest=json.loads((ROOT/'research/dataset_manifest.json').read_text())

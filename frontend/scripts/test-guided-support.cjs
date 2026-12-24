@@ -59,6 +59,8 @@ const repeat = createGuidedSupport("i already tried that", context, followup.res
 assert.equal(repeat?.topic, "Interview preparation");
 assert.ok(repeat.response.includes("rather than memorising"), "Must not repeat the failed advice");
 
+assert.equal(createGuidedSupport("Thanks, what can I do tonight?", context)?.topic, "Interview preparation", "Polite follow-ups keep the topic");
+
 const unrelated = createGuidedSupport("I can't sleep lately", context);
 assert.equal(unrelated?.topic, "Sleep difficulties", "New topic must replace old context");
 

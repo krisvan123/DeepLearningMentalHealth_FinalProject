@@ -2,7 +2,7 @@
 
 **Course:** COMP6826001 – Deep Learning · **Final Project** · Academic Year 2026/2027 (Odd)
 
-**Team members:** _[Name – Student ID]_ · _[Name – Student ID]_ · _[Name – Student ID]_
+**Team members:** Kristian Novan (2802458560) · Justin Lysander (2802418651) · Laurentius Matthew (2802447172) · Bonaventura Gregy Nathaniel Senna (2802448723)
 
 **Repository:** https://github.com/krisvan123/DeepLearningMentalHealth_FinalProject
 
@@ -581,9 +581,12 @@ _[Write in your own words: which parts you did yourselves, where AI helped most,
 
 | Member | Contributions |
 |---|---|
-| _[Name]_ | _[e.g. data preparation, training pipeline]_ |
-| _[Name]_ | _[e.g. web application, safety rules]_ |
-| _[Name]_ | _[e.g. experiments, report]_ |
+| Kristian Novan (2802458560) | Project development (model training and web application), final report, presentation slides |
+| Justin Lysander (2802418651) | Dataset research and collection, project video production |
+| Laurentius Matthew (2802447172) | Dataset research and collection, project video production and editing |
+| Bonaventura Gregy Nathaniel Senna (2802448723) | Presentation slides, demo video, project video production and editing |
+
+The use of AI tools in these tasks is declared in Section 10.
 
 Coordination: GitHub repository with pull requests and CI checks.
 

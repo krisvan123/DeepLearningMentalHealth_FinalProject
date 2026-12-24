@@ -4,6 +4,19 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Activity, Loader2, Play, ShieldCheck } from "lucide-react";
 import { analyzeTextWithModel, type ResearchPrediction } from "@/lib/browser-inference";
+import { needsCrisisSupport } from "@/lib/safety";
+
+/** Plain-language reading of each dataset label. Describes the text, never the person. */
+const meanings: Record<string, { meaning: string; next: string }> = {
+  Anxiety: { meaning: "The wording is similar to posts about worry, nervousness or fear.",
+    next: "If worry often gets in the way of study, sleep or daily life, talking to a counselor can help." },
+  Depression: { meaning: "The wording is similar to posts about sadness, tiredness or losing interest in things.",
+    next: "If this feeling has lasted for a while, consider telling someone you trust or a counselor." },
+  Normal: { meaning: "The wording is similar to everyday posts that are not about emotional distress.",
+    next: "This does not prove that everything is fine. If something feels heavy, you can still ask for help." },
+  Suicidal: { meaning: "The wording is similar to posts about wanting to die or giving up on life.",
+    next: "If this is about you or someone you know, please contact someone now. You do not have to handle it alone." },
+};
 
 const examples = [
   "I feel nervous before a school presentation.",
@@ -36,7 +49,7 @@ export default function AnalysisPage() {
         <header className="space-y-3 max-w-3xl">
           <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-mono-500"><Activity className="w-4 h-4" /> Deep Learning Laboratory</div>
           <h1 className="font-bold text-3xl sm:text-4xl tracking-tight">Model Analysis</h1>
-          <p className="text-mono-600 leading-relaxed">Test the English-language <strong>4-class BERT Transformer</strong> directly in your browser. Unlike the chat page, this laboratory always calls the neural network: no greeting or response rules can replace the prediction.</p>
+          <p className="text-mono-600 leading-relaxed">Test the English-language <strong>4-class Transformer</strong> directly in your browser. Unlike the chat page, this laboratory always calls the neural network: no greeting or response rules can replace the prediction.</p>
         </header>
         <form onSubmit={analyze} className="rounded-2xl border border-mono-200 shadow-sm p-4 sm:p-6 space-y-4">
           <label htmlFor="analysis-input" className="block font-semibold text-sm">Text to classify (research only)</label>
@@ -61,11 +74,25 @@ export default function AnalysisPage() {
                 <div className="space-y-1">
                   <p className="text-xs text-mono-500 uppercase tracking-wide">Top predicted text category</p>
                   <h2 className="font-semibold text-2xl">{result.predictedClass}</h2>
-                  <p className="text-sm text-mono-600">Maximum softmax score: {(result.topScore*100).toFixed(1)}% {result.belowThreshold?"(below configured threshold)":""}</p>
+                  <p className="text-sm text-mono-600">Highest score: {(result.topScore*100).toFixed(1)}% {result.belowThreshold?"(too low to be sure)":""}</p>
                 </div>
                 <span className="text-xs rounded-full border border-mono-200 p-2">{result.latencyMs.toFixed(0)} ms inference</span>
               </div>
-              <h3 className="font-semibold text-sm">Four model output scores</h3>
+              <div className="rounded-xl bg-mono-50 border border-mono-200 p-4 space-y-3 text-sm leading-relaxed">
+                <h3 className="font-semibold">What does this mean?</h3>
+                {result.belowThreshold
+                  ? <p>The model is <strong>not sure</strong> about this text, so please do not rely on the category above. Try writing one or two more sentences.</p>
+                  : <><p>{meanings[result.predictedClass]?.meaning}</p><p>{meanings[result.predictedClass]?.next}</p></>}
+                <p className="text-mono-600">The percentages show how similar the text is to each group of example posts. They describe <strong>the text, not you</strong>, and they are not a diagnosis.</p>
+              </div>
+              {(result.predictedClass === "Suicidal" || needsCrisisSupport(input)) && (
+                <div role="note" className="rounded-xl border-2 border-black p-4 space-y-1 text-sm">
+                  <h3 className="font-semibold">Support you can contact now</h3>
+                  <p>Indonesia: call <a href="tel:119" className="font-bold underline">119</a>, then choose extension <strong>8</strong> (<a href="https://www.healing119.id/" target="_blank" rel="noopener noreferrer" className="underline">Healing119.id</a>)</p>
+                  <p>Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="font-bold underline">findahelpline.com</a></p>
+                </div>
+              )}
+              <h3 className="font-semibold text-sm">Score for each category</h3>
               <div className="space-y-3">
                 {result.scores.map(item=>(
                   <div key={item.label} className="space-y-1">
@@ -78,7 +105,7 @@ export default function AnalysisPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-mono-500">Scores are uncalibrated model outputs on text classes. They are <strong>not</strong> percentages of having a health condition, clinical confidence, or proof of individual safety. The model was not independently evaluated for clinical use or Indonesian-language performance.</p>
+              <p className="text-xs text-mono-500">Scores are calibrated on this project's validation texts only. They are <strong>not</strong> percentages of having a health condition, clinical confidence, or proof of individual safety. The model was not independently evaluated for clinical use or Indonesian-language performance.</p>
             </div>
           )}
         </section>

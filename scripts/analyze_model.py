@@ -27,7 +27,7 @@ def predict(model, tokenizer, texts, max_length, batch_size=64):
         for start in range(0, len(texts), batch_size):
             enc = tokenizer(texts[start:start + batch_size], truncation=True, max_length=max_length,
                             padding=True, return_tensors="pt")
-            probs.append(torch.softmax(model(**enc).logits, -1).numpy())
+            probs.append(torch.softmax(model(**enc).logits / getattr(model.config, "mindcare_temperature", 1.0), -1).numpy())
     return np.concatenate(probs)
 
 
@@ -46,7 +46,7 @@ def main():
     parser.add_argument("--model", type=Path, default=BASE / "models/transformer")
     parser.add_argument("--data", type=Path, default=BASE / "data/mental_health")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--threshold", type=float, default=0.55)
+    parser.add_argument("--threshold", type=float, default=None, help="Default: the threshold stored with the checkpoint")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--latency-runs", type=int, default=200)
     args = parser.parse_args()
@@ -57,9 +57,10 @@ def main():
     max_length = report["configuration"]["max_length"]
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     rss_before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    model = AutoModelForSequenceClassification.from_pretrained(args.model).eval()
+    model = AutoModelForSequenceClassification.from_pretrained(args.model).float().eval()
+    args.threshold = args.threshold or getattr(model.config, "mindcare_threshold", 0.55)
 
-    rows = [json.loads(line) for line in (args.data / "test.jsonl").read_text().splitlines() if line]
+    rows = [json.loads(line) for line in (args.data / "test.jsonl").read_text().split("\n") if line]
     texts = [r["text"] for r in rows]
     truth = np.array([LABELS.index(r["label"]) for r in rows])
 
@@ -114,7 +115,7 @@ def main():
     rss_after = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
 
     weights = args.model / "model.safetensors"
-    onnx = BASE / "frontend/public/models/mindcare-transformer/onnx/model.onnx"
+    onnx = BASE / "frontend/public/models/mindcare-minilm/onnx/model_quantized.onnx"
     out = {
         "checkpoint": str(args.model.relative_to(BASE)),
         "test_size": len(rows),
