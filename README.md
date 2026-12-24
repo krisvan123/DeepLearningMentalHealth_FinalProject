@@ -46,7 +46,7 @@ The publisher declares **CC BY 4.0**. Attribution and upstream sources are recor
 
 The pinned files actually contain 49,612 training rows and 992 test rows. Preparation removes contradictory labels and normalized exact duplicates, including training/test overlaps. The source test split stays reserved. A stratified 15% of the remaining training pool becomes validation.
 
-**Extra Reddit posts.** `scripts/check_sources.py` shows that every Normal and Suicidal text in the published test file comes from one Reddit collection (r/teenagers and r/SuicideWatch), which supplies only 12% and 19% of those classes in the published training file. Preparation therefore adds 6,000 new posts per class for Normal, Depression and Suicidal from [the same public collection](https://www.kaggle.com/datasets/nikhileswarkomati/suicide-watch), read through a pinned [copy](https://huggingface.co/datasets/joshyii/suicide_depression_detection). Posts that already exist in any split, or that share a run of twelve words with a test or validation text, are skipped. The test file is unchanged. That copy declares no license, so the posts are only downloaded locally for this coursework.
+**Extra Reddit posts.** `scripts/check_sources.py` shows that every Normal and Suicidal text in the published test file comes from one Reddit collection (r/teenagers and r/SuicideWatch), which supplies only 12% and 19% of those classes in the published training file. Preparation therefore adds 6,000 new posts per class for Normal, Depression and Suicidal from [the same public collection](https://www.kaggle.com/datasets/nikhileswarkomati/suicide-watch), read through a pinned [copy](https://huggingface.co/datasets/joshyii/suicide_depression_detection). Posts that already exist in any split, or that share a run of twelve words with a test or validation text, are skipped. The test file is unchanged. In a controlled comparison the extra posts changed the test macro-F1 only slightly (+0.010 for MiniLM, +0.000 for BERT-Tiny), but recall on Normal posts of more than 60 words rose from 0.68 to 0.84; most of the overall gain comes from the larger encoder and longer input (see [the report](docs/TECHNICAL_REPORT.md), Section 7.3). That copy declares no license, so the posts are only downloaded locally for this coursework.
 
 The result is **56,456 train / 9,963 validation / 992 test** examples. `--reddit-per-class 0` rebuilds the earlier 41,156 / 7,263 / 992 version. The report records actual counts, class distributions and SHA-256 checksums; the dataset card's different row count is not silently copied.
 
@@ -75,10 +75,10 @@ Training refuses to overwrite a nonempty output directory. To run a smaller expe
 Two comparison models use the same splits and the same rule (select on validation macro-F1, test once):
 
 ```bash
-python -m scripts.train_baselines   # TF-IDF + Logistic Regression, then a Bi-LSTM trained from scratch
+python -m scripts.train_baselines --suffix=-reddit --output models/baselines-reddit   # TF-IDF + Logistic Regression, then a Bi-LSTM trained from scratch
 ```
 
-Results are written to `research/results/baseline-tfidf-lr.json` and `baseline-bilstm.json`.
+Results are written to `research/results/baseline-tfidf-lr-reddit.json` and `baseline-bilstm-reddit.json`. The files without `-reddit` belong to the first data version.
 
 ### Figures, latency and example predictions
 
@@ -88,6 +88,7 @@ python -m scripts.benchmark_latency      # all compared models, same process and
 python -m scripts.make_figures           # docs/figures/*.png from research/results and research/analysis
 python -m scripts.predict "I can't stop worrying about my exams."
 python -m scripts.evaluate_model frontend/public/models/mindcare-minilm --split test   # the exact file the website loads
+python -m scripts.bootstrap_test BERT-Tiny=models/exp-e6-tiny-reddit MiniLM=models/transformer   # certainty of test differences
 python -m scripts.check_sources          # where each split's texts come from
 ```
 

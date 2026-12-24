@@ -48,6 +48,96 @@
         ]
       ]
     },
+    "E5 MiniLM": {
+      "file": "model.safetensors",
+      "sha256": "6bc025a78cf012f9870b538fc385d3565c7f91fe043c88adcac9220d7257aafd",
+      "max_length": 256,
+      "accuracy": 0.8042758205359831,
+      "macro_f1": 0.7990989881104372,
+      "per_class_f1": {
+        "Anxiety": 0.8251333728512151,
+        "Depression": 0.7019538188277087,
+        "Normal": 0.9353837471783296,
+        "Suicidal": 0.7339250135844956
+      },
+      "per_class_recall": {
+        "Anxiety": 0.8721804511278195,
+        "Depression": 0.6504279131007241,
+        "Normal": 0.9249441964285714,
+        "Suicidal": 0.7966968147856862
+      },
+      "confusion_matrix": [
+        [
+          696,
+          65,
+          28,
+          9
+        ],
+        [
+          113,
+          1976,
+          85,
+          864
+        ],
+        [
+          61,
+          129,
+          3315,
+          79
+        ],
+        [
+          19,
+          422,
+          76,
+          2026
+        ]
+      ]
+    },
+    "E6 BERT-Tiny": {
+      "file": "model.safetensors",
+      "sha256": "bcfd3a518fd96a38dfdef7ce837ae651c365b8d92d0947a6a9ad0bd5124fb251",
+      "max_length": 128,
+      "accuracy": 0.7914282846532169,
+      "macro_f1": 0.7810512765241857,
+      "per_class_f1": {
+        "Anxiety": 0.7825537294563844,
+        "Depression": 0.7014899811611577,
+        "Normal": 0.9209679675479088,
+        "Suicidal": 0.719193427931292
+      },
+      "per_class_recall": {
+        "Anxiety": 0.7756892230576441,
+        "Depression": 0.67412771560237,
+        "Normal": 0.9185267857142857,
+        "Suicidal": 0.7573731812819504
+      },
+      "confusion_matrix": [
+        [
+          619,
+          109,
+          48,
+          22
+        ],
+        [
+          86,
+          2048,
+          131,
+          773
+        ],
+        [
+          60,
+          140,
+          3292,
+          92
+        ],
+        [
+          19,
+          504,
+          94,
+          1926
+        ]
+      ]
+    },
     "E7 MiniLM": {
       "file": "model.safetensors",
       "sha256": "f5859456b790788eaf96e3bea21ba9b71ed906a5196a5bba18c28c2d9b9cf792",

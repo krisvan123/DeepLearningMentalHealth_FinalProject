@@ -1,6 +1,6 @@
 # Submission checklist
 
-- [x] Transformer-only model, reproducible dataset preparation and training scripts
+- [x] Transformer model, comparison models, reproducible dataset preparation and training scripts
 - [x] Source/license declaration and attribution documented
 - [x] Real validation/test metrics and training curves tied to checkpoint hashes
 - [x] Browser analysis and controlled chat integration

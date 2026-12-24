@@ -68,7 +68,7 @@
     "parameters": 4386436
   },
   {
-    "run": "E4: len 64",
+    "run": "E4: 64 tokens",
     "train_samples": 41156,
     "learning_rate": 5e-05,
     "max_length": 64,
@@ -83,5 +83,56 @@
     "test_suicidal_precision": 0.8538011695906432,
     "training_minutes": 5.3065005676166646,
     "parameters": 4386436
+  },
+  {
+    "run": "E5: MiniLM",
+    "train_samples": 41156,
+    "learning_rate": 5e-05,
+    "max_length": 256,
+    "selected_epoch": 3,
+    "final_train_loss": 0.2732456579094048,
+    "best_val_loss": 0.38937370355802514,
+    "val_accuracy": 0.8507503786314196,
+    "val_macro_f1": 0.8434741279275653,
+    "test_accuracy": 0.811491935483871,
+    "test_macro_f1": 0.8127483596664817,
+    "test_suicidal_recall": 0.8104838709677419,
+    "test_suicidal_precision": 0.8701298701298701,
+    "training_minutes": 85.08098817850001,
+    "parameters": 22714756
+  },
+  {
+    "run": "E6: BERT-Tiny, final data",
+    "train_samples": 56456,
+    "learning_rate": 0.0001,
+    "max_length": 128,
+    "selected_epoch": 4,
+    "final_train_loss": 0.4270028569711172,
+    "best_val_loss": 0.5121331484450833,
+    "val_accuracy": 0.7914282846532169,
+    "val_macro_f1": 0.7810512765241857,
+    "test_accuracy": 0.7439516129032258,
+    "test_macro_f1": 0.7441717797462508,
+    "test_suicidal_recall": 0.7903225806451613,
+    "test_suicidal_precision": 0.7686274509803922,
+    "training_minutes": 15.204507662483335,
+    "parameters": 4386436
+  },
+  {
+    "run": "E7: MiniLM, final data",
+    "train_samples": 56456,
+    "learning_rate": 5e-05,
+    "max_length": 256,
+    "selected_epoch": 3,
+    "final_train_loss": 0.30318925880313774,
+    "best_val_loss": 0.41290103735591616,
+    "val_accuracy": 0.8382013449764127,
+    "val_macro_f1": 0.8330955184205442,
+    "test_accuracy": 0.8215725806451613,
+    "test_macro_f1": 0.8222616698437673,
+    "test_suicidal_recall": 0.8306451612903226,
+    "test_suicidal_precision": 0.8408163265306122,
+    "training_minutes": 126.93227256038335,
+    "parameters": 22714756
   }
 ]

@@ -1,12 +1,15 @@
 # Executed validation
 
-- Selected full-data BERT checkpoint (E3, learning rate 1e-4, epoch 3): `c56e80b198224c9a926cef44f2273f2f77ba27a0e069157c261d7d1bfc4af9b6`. It replaced the earlier learning-rate 5e-5 checkpoint `b629b756…` because it has the higher validation macro-F1 (0.797664 vs 0.792445).
-- Training/validation/test: 41156 / 7263 / 992.
-- Validation macro-F1: 0.797664; test accuracy: 0.744960; test macro-F1: 0.743930.
-- 27 Python tests passed against the selected checkpoint, including actual inference, HTTP validation, missing-model behavior, latest-message preservation, data leakage fixtures and report integrity.
-- Frontend: conversation, guided-response, demo and research-evidence tests passed; actual ONNX inference verified.
-- Next.js production build and production route smoke tests passed.
-- Headless Chromium: actual on-device classification at /analysis, real metrics at /research, Indonesian greeting chat and mobile-width overflow check passed. No page errors or external requests were observed during that check.
-- PyTorch/ONNX logits matched within 1.2e-6 absolute error on four export cases.
+- Deployed checkpoint: MiniLM E7, epoch 3, `f5859456b790788eaf96e3bea21ba9b71ed906a5196a5bba18c28c2d9b9cf792`. It replaced BERT-Tiny E3 (`c56e80b1…`) because it scores higher on the same validation set (macro-F1 0.833 against 0.751).
+- Training/validation/test: 56456 / 9963 / 992. The test file is byte-identical to the one used by earlier versions.
+- Validation macro-F1: 0.833160; test accuracy: 0.821573; test macro-F1: 0.822262.
+- The 8-bit ONNX file loaded by the website (`4765cc50…`): test accuracy 0.819556, macro-F1 0.820009 (`research/analysis/browser_model_test.json`).
+- PyTorch and 32-bit ONNX logits matched within 2.4e-6 on four export cases before the 8-bit conversion.
+- Calibration on validation: temperature 1.3285, expected calibration error 0.054 to 0.022 on the half that was not used for fitting.
+- 28 Python tests passed, including actual inference, HTTP validation, missing-model behavior, overlap checks between splits and report integrity.
+- Frontend tests passed: safety, conversation, guided support, all tap orders of the ten demo conversations, ONNX inference and research evidence.
+- The production build and smoke tests passed from a clean clone with `npm ci`, the same steps that Vercel runs.
+- Automated Chrome checks: home, menu, chat, `/analysis` and `/research` at six screen sizes without cut-off content; all ten demo conversations tapped to the end at phone, sideways-phone and tablet size without errors.
+- After deployment, the model checksums served by the public site matched the repository.
 
-These are software and source-dataset checks, not external or clinical validation. The smaller 8,000-example experiment is retained separately; the full-data checkpoint was selected using validation macro-F1, not test results. Deployment on the public production site was not performed during this change.
+These are software and source-dataset checks, not external or clinical validation. Real phones and tablets were simulated with browser screen sizes, not tested as physical devices.

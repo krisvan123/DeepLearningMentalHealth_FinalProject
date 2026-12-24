@@ -80,11 +80,12 @@ def class_distribution(out):
 
 def experiment_f1(out):
     runs = [("B: 8 rb data", "subset_baseline"), ("E1: LR 5e-5", "exp-e1-lr5e-5"), ("E2: LR 2e-5", "exp-lr2e-5"),
-            ("E3: LR 1e-4", "exp-lr1e-4"), ("E4: 64 token", "exp-len64")]
+            ("E3: LR 1e-4", "exp-lr1e-4"), ("E4: 64 token", "exp-len64"), ("E5: MiniLM", "exp-e5-minilm"),
+            ("E6: data Reddit", "exp-e6-tiny-reddit"), ("E7: MiniLM + Reddit", "exp-e7-minilm-reddit")]
     values = [load(name)[1]["holdout"]["macro_f1"] for _, name in runs]
-    fig, ax = plt.subplots(figsize=(4.95, 3.4))
+    fig, ax = plt.subplots(figsize=(4.95, 4.0))
     title(ax, "Macro-F1 di data uji (makin tinggi makin baik)")
-    hbar(ax, [label for label, _ in runs], values, 3, comma)
+    hbar(ax, [label for label, _ in runs], values, len(runs) - 1, comma)
     ax.set_xlim(0, 0.9)
     fig.tight_layout()
     fig.savefig(out / "experiment_f1.png")
@@ -92,7 +93,8 @@ def experiment_f1(out):
 
 
 def training_curves(out):
-    _, model = load("exp-lr1e-4")
+    report, model = load("exp-e7-minilm-reddit")
+    chosen = report["configuration"]["selected_epoch"]
     h = model["training_history"]
     epochs = list(range(1, len(h["loss"]) + 1))
     fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.4))
@@ -110,20 +112,20 @@ def training_curves(out):
         low, high = ax.get_ylim()
         span = high - low
         ax.set_ylim(low - span * 0.12, high + span * 0.12)
-        ax.axvline(3, color=GREEN, linestyle=":", linewidth=1)
-        ax.text(3.06, low - span * 0.08, "dipilih", color=GREEN, fontsize=8, ha="left", va="center", fontweight="bold")
+        ax.axvline(chosen, color=GREEN, linestyle=":", linewidth=1)
+        ax.text(chosen - 0.04, low - span * 0.08, "dipilih", color=GREEN, fontsize=8, ha="right", va="center", fontweight="bold")
         ax.set_xticks(epochs, [f"epoch {e}" for e in epochs])
         ax.set_yticks([])
         ax.spines["left"].set_visible(False)
         ax.tick_params(axis="x", length=0)
-        ax.legend(frameon=False, fontsize=8, loc="upper right" if name.startswith("Loss") else "lower right")
+        ax.legend(frameon=False, fontsize=8, loc="upper center" if name.startswith("Loss") else "upper left")
     fig.tight_layout(w_pad=3)
-    fig.savefig(out / "training_curves_e3.png")
+    fig.savefig(out / "training_curves_e7.png")
     plt.close(fig)
 
 
 def confusion(out):
-    _, model = load("exp-lr1e-4")
+    _, model = load("exp-e7-minilm-reddit")
     cm = model["holdout"]["confusion_matrix"]
     fig, ax = plt.subplots(figsize=(4.6, 3.3))
     rows = [[v / sum(r) for v in r] for r in cm]
@@ -142,47 +144,52 @@ def confusion(out):
         spine.set_visible(False)
     ax.tick_params(length=0)
     fig.tight_layout()
-    fig.savefig(out / "confusion_matrix_e3.png")
+    fig.savefig(out / "confusion_matrix_e7.png")
     plt.close(fig)
 
 
 def normal_by_length(out):
-    analysis = json.loads((ANALYSIS / "e3_lr1e-4.json").read_text())["recall_by_word_count"]["Normal"]
     names = {"<=20 words": "≤ 20 kata", "21-60 words": "21–60 kata", ">60 words": "> 60 kata"}
     keys = list(names)
-    values = [analysis[k]["recall"] for k in keys]
+    runs = [("E3 (lama)", "e3_lr1e-4", GRID), ("E7 (baru)", "e7_minilm", GREEN)]
     fig, ax = plt.subplots(figsize=(4.6, 3.4))
     title(ax, "Ketepatan mendeteksi teks Normal, per panjang teks")
-    bars = ax.bar([names[k] for k in keys], values, color=[GRID, GRID, RED], width=0.6)
-    for bar, v, i in zip(bars, values, range(3)):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.02, f"{v:.0%}", ha="center", fontsize=11,
-                color=RED if i == 2 else INK, fontweight="bold" if i == 2 else "normal")
-    ax.set_ylim(0, 1.1)
+    for k, (label, name, color) in enumerate(runs):
+        recall = json.loads((ANALYSIS / f"{name}.json").read_text())["recall_by_word_count"]["Normal"]
+        for i, key in enumerate(keys):
+            x, v = i + (k - 0.5) * 0.4, recall[key]["recall"]
+            ax.bar(x, v, width=0.37, color=color, label=label if i == 0 else None)
+            ax.text(x, v + 0.02, f"{v:.0%}", ha="center", fontsize=10, color=GREEN if k else INK, fontweight="bold" if k else "normal")
+    ax.set_xticks(range(3), [names[k] for k in keys])
+    ax.set_ylim(0, 1.25)
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="x", length=0)
+    ax.legend(frameon=False, fontsize=8, loc="upper right", ncol=2)
     fig.tight_layout()
     fig.savefig(out / "normal_recall_by_length.png")
     plt.close(fig)
 
 
 def model_comparison(out):
-    models = [("TF-IDF + LR", "baseline-tfidf-lr"), ("Bi-LSTM", "baseline-bilstm"), ("BERT-Tiny", "exp-lr1e-4")]
+    models = [("TF-IDF + LR", "baseline-tfidf-lr-reddit"), ("Bi-LSTM", "baseline-bilstm-reddit"),
+              ("BERT-Tiny", "exp-e6-tiny-reddit"), ("MiniLM", "exp-e7-minilm-reddit")]
+    best = len(models) - 1
     val = [load(n)[1]["validation"]["macro_f1"] for _, n in models]
     test = [load(n)[1]["holdout"]["macro_f1"] for _, n in models]
-    fig, ax = plt.subplots(figsize=(4.4, 3.4))
+    fig, ax = plt.subplots(figsize=(5.4, 3.4))
     title(ax, "Macro-F1: validasi vs data uji")
     x = range(len(models))
     ax.bar([i - 0.2 for i in x], val, width=0.38, color=LIGHT_GREEN, label="validasi")
-    ax.bar([i + 0.2 for i in x], test, width=0.38, color=[GRID, GRID, GREEN], label="data uji")
+    ax.bar([i + 0.2 for i in x], test, width=0.38, color=[GRID] * best + [GREEN], label="data uji")
     for i in x:
         ax.text(i - 0.2, val[i] + 0.008, comma(val[i]), ha="center", fontsize=8, color=MUTED)
-        ax.text(i + 0.2, test[i] + 0.008, comma(test[i]), ha="center", fontsize=9, color=GREEN if i == 2 else INK,
-                fontweight="bold" if i == 2 else "normal")
+        ax.text(i + 0.2, test[i] + 0.008, comma(test[i]), ha="center", fontsize=9, color=GREEN if i == best else INK,
+                fontweight="bold" if i == best else "normal")
     ax.set_xticks(list(x), [f"{m}\nturun {comma(val[i] - test[i])}" for i, (m, _) in enumerate(models)])
     for i, label in enumerate(ax.get_xticklabels()):
         label.set_fontsize(9)
-    ax.set_ylim(0.55, 0.85)
+    ax.set_ylim(0.55, 0.9)
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="x", length=0)

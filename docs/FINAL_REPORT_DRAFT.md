@@ -1,6 +1,6 @@
 # MindCare: Transformer-based Mental Health Text Classification
 
-**Draft — add team attribution, course requirements and an independent discussion before submission.**
+**Superseded by [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md). This early outline describes the first BERT-Tiny version and is kept for history only.**
 
 ## Objective
 
